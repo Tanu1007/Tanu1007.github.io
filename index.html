@@ -36,7 +36,8 @@ body[data-page="home"] .bg-home,body[data-page="projects"] .bg-projects,body[dat
 body[data-page="education"] .bg-education,body[data-page="skills"] .bg-skills,body[data-page="hobbies"] .bg-hobbies,
 body[data-page="contact"] .bg-contact{opacity:1}
 /* home: halftone dots, pink and blue glow */
-.bg-home{background:radial-gradient(1100px 700px at 88% -10%,rgba(242,85,122,.22),transparent 60%),
+.bg-home{background:radial-gradient(circle,rgba(255,255,255,.05) 1.2px,transparent 1.7px) 0 0/14px 14px,
+  radial-gradient(1100px 700px at 88% -10%,rgba(242,85,122,.22),transparent 60%),
   radial-gradient(900px 700px at -10% 110%,rgba(92,141,255,.22),transparent 60%),#17183B}
 /* projects: blueprint grid */
 .bg-projects{background:linear-gradient(rgba(93,217,234,.07) 1px,transparent 1px) 0 0/28px 28px,
@@ -52,7 +53,7 @@ body[data-page="contact"] .bg-contact{opacity:1}
   linear-gradient(rgba(140,170,255,.09) 1px,transparent 1px) 0 0/100% 34px,
   radial-gradient(900px 700px at 90% 10%,rgba(93,217,234,.16),transparent 60%),#18203F}
 /* skills: big halftone fading in from the right */
-.bg-skills{background:none;
+.bg-skills{background:radial-gradient(circle,rgba(93,217,234,.16) 2.6px,transparent 3.2px) 0 0/22px 22px;
   -webkit-mask:linear-gradient(100deg,transparent 25%,#000 95%);mask:linear-gradient(100deg,transparent 25%,#000 95%)}
 .bgfx .bg-skills-base{opacity:0;background:radial-gradient(1000px 700px at 100% 50%,rgba(93,217,234,.2),transparent 60%),#11192F}
 body[data-page="skills"] .bg-skills-base{opacity:1}
@@ -946,7 +947,16 @@ html.min .rank{filter:none;width:auto;min-width:64px;height:auto;padding:9px 12p
 html.min .rank::before{clip-path:none!important;border-radius:999px;background:linear-gradient(120deg,var(--a1),var(--a2))!important}
 /* home: developer only, on a glowing card */
 html.min .side.night{display:none}
-html.min .split,html.min .hero[data-mode] .split{grid-template-columns:minmax(0,1fr)!important;max-width:760px}
+html.min .split,html.min .hero[data-mode] .split{grid-template-columns:minmax(0,1fr)!important;max-width:none}
+html.min .side.day{min-height:0;padding:8px 0 0!important;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:start}
+html.min .side.day>.ink{display:none}
+html.min .side.day h2,html.min .side.day .lead,html.min .side.day .acts-row{grid-column:1}
+html.min .side.day h2{font-size:clamp(56px,6vw,88px);background:linear-gradient(100deg,#fff 20%,var(--a1) 70%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+html.min .side.day .lead{font-size:clamp(17px,1.4vw,20px);max-width:52ch;line-height:1.6}
+html.min .side.day .code{grid-column:2;grid-row:1/span 3;align-self:center;margin:0;font-size:15px;padding:22px 24px;min-height:0;border-radius:16px;
+  background:linear-gradient(155deg,rgba(var(--a1rgb),.14),rgba(var(--a2rgb),.06) 50%,rgba(8,9,24,.85));box-shadow:0 30px 80px -30px rgba(var(--a2rgb),.55)}
+html.min .side.day .acts-row{margin-top:8px}
+@media (max-width:900px){html.min .side.day{grid-template-columns:minmax(0,1fr);margin-top:28px}html.min .side.day .code{grid-column:1;grid-row:auto;margin:6px 0 20px}}
 html.min .side.day{padding-right:34px;color:#fff;opacity:1!important}
 html.min .day .ink>i{background:linear-gradient(150deg,rgba(255,138,91,.2),rgba(255,95,162,.1) 50%,rgba(18,19,44,.85))!important;border:1px solid rgba(255,255,255,.1)}
 html.min .day h2{color:#fff}
@@ -2159,14 +2169,19 @@ if(!reduce&&fine)hero.addEventListener('pointermove',e=>{const r=hero.getBoundin
   name.style.setProperty('--dy',(((e.clientY-r.top)/r.height-.5)*6).toFixed(1)+'px')});
 if(!reduce){name.addEventListener('animationend',()=>name.classList.remove('glitch'));setInterval(()=>{if(!document.hidden&&hero.offsetParent)name.classList.add('glitch')},9000)}
 const bubble=$('#char-bubble'),split=$('#split');
-const LINES={day:['Shipping a fix before standup.','One more test, then deploy.','It works on my machine!'],night:['Can\'t stop on a loss!','Queue up, squad!','Clip that!','One more game?']};
+const LINES={cosmic:['Shipping a fix before standup.','Agent wants approval. Calling on-call.','Robot read a sign. Gate said no.','One more test, then deploy.','Training run at 87%…','Kafka lag: zero. Nice.','It works on my machine!'],day:['Shipping a fix before standup.','One more test, then deploy.','It works on my machine!'],night:['Can\'t stop on a loss!','Queue up, squad!','Clip that!','One more game?']};
 let mode='night',li=0;
 function setMode(m){if(root.classList.contains('min'))m='day';if(m===mode)return;mode=m;hero.dataset.mode=m;bubble.textContent=LINES[m][li++%LINES[m].length];
   if(!reduce){bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop')}}
 $('.side.day').addEventListener('pointerenter',()=>setMode('day'));
 $('.side.night').addEventListener('pointerenter',()=>setMode('night'));
 $$('.side').forEach(sd=>sd.addEventListener('focusin',()=>setMode(sd.classList.contains('day')?'day':'night')));
-if(!reduce)setInterval(()=>{if(!document.hidden&&hero.offsetParent&&!split.matches(':hover'))setMode(mode==='day'?'night':'day')},5200);
+/* the comic look swaps day and night; the cosmic look keeps the developer and just changes what she says */
+let ci2=1;
+function sayLine(){bubble.textContent=LINES.cosmic[ci2++%LINES.cosmic.length];if(!reduce){bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop')}}
+setInterval(()=>{if(document.hidden||!hero.offsetParent)return;
+  if(document.documentElement.classList.contains('min'))sayLine();
+  else if(!reduce&&!split.matches(':hover'))setMode(mode==='day'?'night':'day')},3600);
 // the code sketch types itself out
 const TOK=[['k','while'],['',' (on_call) {\n  incident = '],['f','detect'],['','(rack)\n  plan = '],['f','agent.plan'],['','(incident)\n  '],['f','ship'],['','(plan)\n}\n'],['c','// 9pm: switch to game mode']];
 const codeEl=$('#code');
