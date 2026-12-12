@@ -444,15 +444,26 @@ body.panning{overflow:hidden}
 .sd-edges path.hot{stroke:var(--yellow);stroke-width:2.2;opacity:1}
 .sd.tracing .sd-edges path.base:not(.hot){opacity:.2}
 .sd-row{position:relative;display:grid;gap:14px}
-.sd-top{grid-template-columns:1fr 1fr;width:62%;margin:0 auto 54px}
-.sd-svc{grid-template-columns:repeat(4,1fr);row-gap:16px;margin-bottom:54px}
-.sd-data{grid-template-columns:repeat(4,1fr)}
+.sd-row{margin:0 auto 54px}
+.sd-row:last-child{margin-bottom:0}
+.sd-tabs{display:flex;flex-wrap:wrap;gap:10px 12px;margin:0 0 22px}
+.sd-tabs button{all:unset;cursor:pointer;font:18px/1 var(--display);letter-spacing:.05em;color:#fff;padding:9px 14px 7px;border:3px solid #fff;transform:skew(-8deg);transition:background .15s,color .15s}
+.sd-tabs button small{font:700 12.5px/1 var(--body);letter-spacing:0;margin-left:6px;opacity:.75}
+.sd-tabs button:hover{background:rgba(255,255,255,.12)}
+.sd-tabs button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.sd-tabs button[aria-selected="true"]{background:var(--yellow);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--red)}
+.sd-node.ai{background:#4A347F}
+.sd-node.ai::after{content:'AI';position:absolute;top:-9px;right:-6px;font:700 10px/1 var(--body);letter-spacing:.04em;background:var(--yellow);color:var(--ink);padding:3px 5px;border:2px solid var(--ink);transform:skew(6deg)}
+.sd-node.bus{background:#34386F}
+html.min .sd-tabs button{transform:none;box-shadow:none!important;border-width:1px;border-color:var(--line);border-radius:999px;font:600 14px/1 var(--body);letter-spacing:0;color:var(--muted);padding:9px 15px}
+html.min .sd-tabs button[aria-selected="true"]{background:#fff;color:#101129;border-color:#fff}
+html.min .sd-node.ai::after{transform:none;border:0;border-radius:4px}
 .sd-node{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;
   min-height:54px;padding:8px 8px;border:2.5px solid var(--ink);background:#2C2E6C;box-shadow:4px 4px 0 var(--ink);transform:skew(-6deg);font:17px/1.05 var(--display);letter-spacing:.04em;color:#fff;transition:all .2s}
 .sd-node b{font-weight:400}
 .sd-node span{font:700 12px/1.2 var(--body);letter-spacing:0;color:var(--muted)}
-.sd-node.svc{cursor:default}
-.sd-node.svc:hover,.sd-node.svc:focus-visible{box-shadow:6px 6px 0 var(--yellow);transform:skew(-6deg) translateY(-2px);outline:none}
+.sd-node{cursor:default}
+.sd-node:hover,.sd-node:focus-visible{box-shadow:6px 6px 0 var(--yellow);transform:skew(-6deg) translateY(-2px);outline:none}
 .sd-node.store{background:#1C4459;border-radius:6px 6px 18px 18px}
 .sd-node.kafka{background:#4A347F}
 .sd.tracing .sd-node:not(.hot){opacity:.4}
@@ -747,7 +758,7 @@ html.min .st-legend i.used{background:rgba(255,216,77,.4);border:0}
   .caption b{font-size:26px}
   .dsa-grid{grid-template-columns:minmax(0,1fr)}.dsa-grid>*,.dsa-headrow>*{min-width:0}.gauge{width:104px;height:104px}.gauge-card{gap:12px}
   .use{grid-template-columns:1fr}
-  .sd-svc,.sd-data{grid-template-columns:1fr 1fr}.sd-top{width:100%}
+  .sd-row{width:100%!important;grid-template-columns:1fr 1fr!important}.sd-row.one{grid-template-columns:1fr!important;width:70%!important}.sd-tabs button{font-size:15px;padding:8px 10px 6px}.sd-tabs button small{display:none}
   .contact-list{grid-template-columns:1fr}
   .sheet{padding:26px 20px}
   .sticker{top:-50px;right:0;transform:rotate(8deg) scale(.8)}
@@ -1342,54 +1353,28 @@ html.look-swap *{transition:none!important}
     </div>
 
     <h2 class="sec-title sd-title" id="system-design">System design</h2>
-    <p class="caption-box">How I structure backends that stay fast and reliable under load. Hover a service to see what it owns and who it talks to, or play a request through the system.</p>
+    <p class="caption-box">How I design AI systems that act in the real world, and the back ends that keep them fast and reliable. Pick a system, point at a part to see what it does, or play one run through it.</p>
+    <div class="sd-tabs" role="tablist" aria-label="Systems" id="sd-tabs"></div>
     <div class="sd">
-      <div class="sd-diagram panel" id="sd">
+      <div class="sd-diagram panel" id="sd" role="tabpanel">
         <svg class="sd-edges" id="sd-edges" aria-hidden="true"></svg>
-        <div class="sd-row sd-top">
-          <div class="sd-node edge" id="sd-ui"><b>React client</b><span>Web app</span></div>
-          <div class="sd-node edge" id="sd-alb"><b>ALB / Nginx</b><span>Ingress, routing</span></div>
-        </div>
-        <div class="sd-row sd-svc">
-          <button type="button" class="sd-node svc" id="sd-auth" data-d="Identity and sessions. Issues RS256 JWTs that other services verify offline with the public key, so auth is never on the hot path.">auth</button>
-          <button type="button" class="sd-node svc" id="sd-member" data-d="Member profiles, media metadata and search. Emits profile-update and profile-viewed events.">member profile</button>
-          <button type="button" class="sd-node svc" id="sd-recruiter" data-d="Recruiter identity and company profiles.">recruiter &amp; company</button>
-          <button type="button" class="sd-node svc" id="sd-jobs" data-d="Job lifecycle and search. Emits job created, updated, closed and saved events.">jobs</button>
-          <button type="button" class="sd-node svc" id="sd-apps" data-d="Async application intake. Writes to a transactional outbox so every application event is published exactly once.">applications</button>
-          <button type="button" class="sd-node svc" id="sd-msg" data-d="Messaging threads and the connection graph, stored in MongoDB.">messaging &amp; connections</button>
-          <button type="button" class="sd-node svc" id="sd-analytics" data-d="Consumes events from Kafka and maintains materialized rollups for the dashboards.">analytics</button>
-          <button type="button" class="sd-node svc" id="sd-ai" data-d="Orchestrates AI tasks for the recruiter copilot and career coach, with Redis snapshots for low-latency polling.">AI orchestrator</button>
-        </div>
-        <div class="sd-row sd-data">
-          <div class="sd-node store" id="sd-mysql"><b>MySQL</b><span>Transactional data</span></div>
-          <div class="sd-node store" id="sd-redis"><b>Redis</b><span>Cache, task state</span></div>
-          <div class="sd-node store kafka" id="sd-kafka"><b>Kafka</b><span>Event backbone</span></div>
-          <div class="sd-node store" id="sd-mongo"><b>MongoDB</b><span>Messages, events</span></div>
-        </div>
+        <div id="sd-rows"></div>
         <span class="sd-packet" id="sd-packet" aria-hidden="true"></span>
       </div>
       <aside class="sd-side">
-        <p class="sd-cap">LinkedIn-style platform, distributed systems course project</p>
-        <div class="sd-info" id="sd-info" aria-live="polite">
-          <b>8 microservices, one event backbone</b>
-          <p>Writes go through Kafka, reads come from query APIs and Redis. Services share no databases at runtime and validate auth tokens locally.</p>
-        </div>
-        <button class="btn alt" type="button" id="sd-play" data-label="GO!">Play a request</button>
-        <ol class="sd-steps" id="sd-steps">
-          <li>Member submits an application</li>
-          <li>applications service saves it with an outbox row</li>
-          <li>Outbox publishes <code>application.submitted</code> to Kafka</li>
-          <li>analytics consumes it and updates rollups</li>
-          <li>Dashboard reads the fresh numbers</li>
-        </ol>
+        <p class="sd-cap" id="sd-cap"></p>
+        <div class="sd-info" id="sd-info" aria-live="polite"></div>
+        <button class="btn alt" type="button" id="sd-play" data-label="GO!">Play a run</button>
+        <ol class="sd-steps" id="sd-steps"></ol>
       </aside>
     </div>
 
     <h3 class="sd-h">The stack, layer by layer</h3>
-    <p class="st-intro">The building blocks I reach for, in the order a request meets them, and why each layer exists. <span class="st-legend"><i class="used"></i>Used in my work <i></i>Know the trade-offs</span></p>
+    <p class="st-intro">The building blocks I reach for, from the edge down to observability, and why each layer exists. <span class="st-legend"><i class="used"></i>Used in my work <i></i>Know the trade-offs</span></p>
     <ol class="stack">
         <li class="st-layer"><div class="st-name"><b>Traffic &amp; edge</b><span>Gets requests in fast and safely: caching near users, spreading load, auth and rate limits at the door.</span></div><ul class="st-tools"><li class="used">Cloudflare</li><li class="used">Akamai</li><li class="used">Nginx</li><li class="used">AWS ALB / ELB</li><li class="used">API gateway</li><li class="">DNS</li><li class="">HAProxy</li><li class="">Envoy</li></ul></li>
-        <li class="st-layer"><div class="st-name"><b>Compute &amp; runtime</b><span>Where the business logic runs, packaged so it scales out and redeploys cleanly.</span></div><ul class="st-tools"><li class="used">Spring Boot</li><li class="used">FastAPI</li><li class="used">Express.js</li><li class="">.NET Core</li><li class="used">Docker</li><li class="">Kubernetes</li><li class="">AWS Lambda</li><li class="">Cloud Functions</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Compute &amp; runtime</b><span>Where the business logic runs, packaged so it scales out and redeploys cleanly.</span></div><ul class="st-tools"><li class="used">Spring Boot</li><li class="used">FastAPI</li><li class="used">Express.js</li><li class="used">Docker</li><li class="">Kubernetes</li><li class="">AWS Lambda</li><li class="">Cloud Functions</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Models &amp; agents</b><span>Where the reasoning happens: agent graphs, tool servers, local and hosted models, and retrieval over memory.</span></div><ul class="st-tools"><li class="used">LangGraph</li><li class="used">LangChain</li><li class="used">MCP</li><li class="used">Ollama</li><li class="used">Qwen3-VL</li><li class="used">Mistral</li><li class="used">FAISS</li><li class="used">PyTorch</li></ul></li>
         <li class="st-layer"><div class="st-name"><b>Primary databases</b><span>SQL when I need ACID transactions and joins; NoSQL for flexible schemas or heavy write throughput; a real-time database when every client must see the same state.</span></div><ul class="st-tools"><li class="used">MySQL</li><li class="used">PostgreSQL</li><li class="used">SQLite</li><li class="used">MongoDB</li><li class="used">Cassandra</li><li class="used">Aerospike</li><li class="used">SpacetimeDB</li><li class="">DynamoDB</li></ul></li>
         <li class="st-layer"><div class="st-name"><b>Caching &amp; coordination</b><span>Takes read load off the database and keeps shared state: sessions, rate limits, locks.</span></div><ul class="st-tools"><li class="used">Redis</li><li class="used">Aerospike</li><li class="">Memcached</li></ul></li>
         <li class="st-layer"><div class="st-name"><b>Async messaging &amp; streams</b><span>Queues for background jobs and decoupling; event logs for high throughput and real-time processing.</span></div><ul class="st-tools"><li class="used">Kafka</li><li class="used">RabbitMQ</li><li class="used">Amazon SQS</li></ul></li>
@@ -1399,14 +1384,16 @@ html.look-swap *{transition:none!important}
 
     <h3 class="sd-h">Patterns I've shipped</h3>
     <ul class="patterns">
+      <li><b>Agents propose, policy decides</b><span>GRIDPILOT's agents plan fixes, a deterministic policy engine decides what runs: 0 actions without required approval.</span></li>
+      <li><b>Provenance-aware defense</b><span>ECI checks where an instruction came from before a robot acts on it: attack success 38% → 2%.</span></li>
+      <li><b>Hybrid retrieval memory</b><span>Vectors, a knowledge graph and an episodic log behind one router: +30% Recall@5 at ~22 ms.</span></li>
+      <li><b>LLM agents in production</b><span>Mistral-8B agent over MCP with server-side tools and guardrails for tool-calling failures.</span></li>
+      <li><b>Human in the loop, by voice</b><span>A voice agent calls the on-call engineer for sign-off, and pushback triggers a re-plan.</span></li>
+      <li><b>Vision alerts with evidence</b><span>Every WatchDog alert saves a clip for a person to review, with no face recognition.</span></li>
       <li><b>Event-driven throughput</b><span>Rebuilt Airtel's messaging pipeline around Kafka without connector bottlenecks: 1500 → 3500 TPS.</span></li>
       <li><b>Datastore migration</b><span>Moved a prepaid wallet from SQL to Aerospike: 5× faster transactions at 1000+ TPS.</span></li>
       <li><b>Caching &amp; polyglot persistence</b><span>MySQL for transactions, MongoDB for feeds and events, Redis in front: 60% lower read latency.</span></li>
       <li><b>Reliable messaging</b><span>Transactional outbox plus idempotency keys, so retries never double-apply a write.</span></li>
-      <li><b>Auth at scale</b><span>OAuth 2.0 and 2FA for 10K+ accounts; RS256 JWTs validated offline via JWKS.</span></li>
-      <li><b>Payments</b><span>Airtel Money, DPO and Cellulant gateways with callback reconciliation and refunds.</span></li>
-      <li><b>Multi-market rollout</b><span>Deployed communication services across 10 African operating companies for millions of users.</span></li>
-      <li><b>LLM agents in production</b><span>Mistral-8B agent over MCP with server-side tools and guardrails for tool-calling failures.</span></li>
     </ul>
   </div>
 </section>
@@ -1550,7 +1537,7 @@ html.look-swap *{transition:none!important}
         <li>Implemented reliable event publishing with the transactional outbox pattern and idempotency keys; deployed on <b>AWS ECS/EC2</b> through GitHub Actions CI/CD with RS256 JWT authentication.</li>
       </ul>
       <h4>Technical skills</h4>
-      <p><b>Languages:</b> Java, Python, C++, C#, JavaScript/TypeScript, Go, Kotlin, Bash/Shell, SQL</p>
+      <p><b>Languages:</b> Java, Python, C++, JavaScript/TypeScript, Go, Bash/Shell, SQL</p>
       <p><b>Algorithms &amp; CS Fundamentals:</b> DSA, Dynamic Programming, OOP &amp; Design Patterns, System Design</p>
       <p><b>AI/ML &amp; LLM:</b> PyTorch, TensorFlow, Keras, OpenCV, Deep Learning, LLM Tool/Function Calling, MCP, LangGraph</p>
       <p><b>Backend &amp; Distributed Systems:</b> Spring Boot, Spring MVC, FastAPI, React, Kafka, RabbitMQ, AWS SQS</p>
@@ -1599,10 +1586,8 @@ const SK=[["Languages",[["java","Java",[],"Object-oriented back-end services and
   ["memory","Implemented the hybrid memory and its evaluation over 500+ observations per episode.","+30% Recall@5 over single-memory baselines, at about 22 ms per retrieval."],
   ["watchdog","Wrote the tracking, ownership and alerting pipeline.","Every theft-risk alert comes with an evidence clip a person can review."]]],
   ["cpp","C++",[],"Performance-minded code and problem solving with the STL and careful memory handling."],
-  ["csharp","C#",[],"Object-oriented applications and services in C# and .NET."],
   ["typescript","JavaScript, TypeScript & Node.js",[["autoquote","Built the app end to end in TypeScript, with a Node.js back end on Vite.","One flow from a damage photo to a booked repair quote."]]],
   ["go","Go",[],"Small concurrent services and tools using goroutines and channels."],
-  ["kotlin","Kotlin",[],"Android and JVM code in Kotlin."],
   ["bash","Bash & shell",[["stigmergy","Ran the Gazebo lab, ROS 2 and the local model server on Linux (WSL), with scripted trial runs and log checks.","Trial batches run and log themselves instead of being started by hand."]],"Shell scripts for builds, deploys, log digging and automating repetitive jobs."],
   ["sql","SQL",[],"Schema design, joins, indexes and query tuning across MySQL and PostgreSQL."]]],["Algorithms & CS fundamentals",[["algorithms","Data structures & algorithms",[["dsa","Practice across the NeetCode 150 and LeetCode.","Progress syncs here every 6 hours."]]],
   ["dp","Dynamic programming",[],"Breaking problems into overlapping subproblems: memoisation, tabulation and state design for sequences, grids, intervals and knapsack-style problems."],
@@ -1969,39 +1954,128 @@ function untrace(){rm.classList.remove('tracing');$$('.node.hot,.rm-edges path.h
 renderDSA(DSA_SNAPSHOT);
 fetch('data/dsa.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.topics&&d.core)renderDSA(d)}).catch(()=>{});
 
-/* ---------- system design diagram ---------- */
-const sd=$('#sd'),sdSvg=$('#sd-edges'),sdInfo=$('#sd-info'),sdDefault=sdInfo.innerHTML;
-const SVC=['auth','member','recruiter','jobs','apps','msg','analytics','ai'];
-const SDE=[['ui','alb'],...SVC.map(x=>['alb',x]),...SVC.map(x=>[x,'mysql']),
- ...['auth','member','jobs','msg','analytics','ai'].map(x=>[x,'redis']),
- ...['apps','jobs','msg','analytics','member','ai'].map(x=>[x,'kafka']),
- ...['msg','analytics','ai'].map(x=>[x,'mongo'])];
-function drawSD(){if(!sd.offsetParent)return;const b=sd.getBoundingClientRect();
-  sdSvg.innerHTML=SDE.map(([a,c])=>{const A=$('#sd-'+a).getBoundingClientRect(),B=$('#sd-'+c).getBoundingClientRect();
-    if(Math.abs(A.top-B.top)<10){const y=A.top+A.height/2-b.top;return`<path class="base" data-a="${a}" data-b="${c}" d="M${A.right-b.left},${y} L${B.left-b.left},${y}"/>`}
+/* ---------- system design: several systems, one diagram ---------- */
+/* node: [id, name, sub, kind, what it does]; kind is edge, svc, ai, store or bus */
+const SYS=[
+ {id:'gridpilot',tab:'Agentic ops',small:'GRIDPILOT',cap:'GRIDPILOT · autonomous data-center operations · 2nd at CalHacks 13.0',
+  title:'Agents propose, policy decides',desc:'LLM agents diagnose incidents and plan fixes, but a deterministic policy engine decides what may run, and a person signs off by voice when it matters. Rack R17 cooled from 89.8 °C to 50.2 °C with 0 actions taken without required approval.',
+  rows:[[['ui','Control room','React + three.js twin','edge','Live 3D view of the data center. Every agent decision sits next to the contract clause and meter reading behind it.'],
+         ['phone','Engineer’s phone','approves by voice','edge','The on-call engineer can approve, refuse or push back ("move it to R38") and get a new plan.']],
+        [['eng','Incident engine','detect, simulate, plan','svc','Watches a simulated 512-GPU facility and opens an incident on its own when a rack overheats. Rolls a fix back from git if it does not hold.'],
+         ['pol','Policy engine','auto, approval, forbidden','svc','Deterministic rules decide whether a proposed action runs on its own, needs a human, or is never allowed. Agents only propose.'],
+         ['fin','Finance desk','ledger + 3-way match','svc','Audits vendor invoices against contracts and meter readings, and cites the clause behind every hold.']],
+        [['creao','CREAO agents','diagnose, plan, audit','ai','LLM agents that diagnose the incident, simulate candidate fixes and draft the plan.'],
+         ['voice','Cartesia voice agent','calls the on-call','ai','Phones the engineer when policy needs a human, explains the plan and takes the decision back.'],
+         ['git','Git config store','commit + rollback','store','Every applied change is a commit, so any fix can be rolled back.'],
+         ['stdb','SpacetimeDB','live state at 1 Hz','bus','Streams facility state to every screen once a second; approvals run as reducers so everyone sees the same decision log.']]],
+  edges:[['ui','eng'],['eng','pol'],['pol','fin'],['eng','creao'],['pol','voice'],['voice','phone'],['pol','git'],['eng','stdb'],['stdb','ui']],
+  route:['stdb','eng','creao','eng','pol','voice','phone','voice','pol','git','pol','eng','stdb','ui'],at:[0,0,1,1,2,3,3,3,4,4,4,4,4,4],
+  steps:['Rack R17 overheats and the incident engine opens an incident','CREAO agents diagnose it and simulate fixes','The policy engine says this fix needs a human','The voice agent calls the on-call engineer, who approves','The fix is committed to git and the control room updates live']},
+ {id:'stigmergy',tab:'Embodied agents',small:'StigmergyWorm',cap:'StigmergyWorm · thesis research, SUCCESS Lab',
+  title:'Every robot action passes a gate',desc:'Four agents share one local vision-language model, each with its own state and memory. Nothing moves the robot until the task gate and safety agent admit it. With verification on, 11 of 11 off-task actions were blocked.',
+  rows:[[['paper','Seed paper','text placed in the world','edge','A printed sheet in the Gazebo world. Its text is something the robot sees, not an instruction from the operator.'],
+         ['lab','Evidence lab','replay, 3D, claims vs facts','edge','Replays every episode: decisions, camera frames, 2D and 3D pose, and the agent and memory graph. Keeps measured facts apart from what the model claimed.']],
+        [['cam','Camera agent','reads the scene','ai','Describes what the robot sees and records each frame with a hash.'],
+         ['nav','Navigation agent','A*, bounded moves','ai','Plans where to go next with A* and collision checks, in small bounded moves.'],
+         ['act','Action agent','print, pick up, carry, place','ai','Proposes actions on the world: printing, picking up, carrying and placing paper.'],
+         ['safe','Task gate + safety agent','admits or blocks','svc','Checks each proposal against the operator’s task and current state. Off-task or unsafe actions never reach the robot.']],
+        [['vlm','Qwen3-VL on Ollama','one local model, separate contexts','bus','All four roles call the same local model in turn, each with its own context. LangGraph routes between them.'],
+         ['mem','SQLite memory','role-owned, hashed','store','Transactional memory with immutable IDs and hashes, and a trace of who read and wrote each record.'],
+         ['robot','Robot in Gazebo','measured pose + camera','store','The simulated robot. Its pose is measured, not taken from what the model reports.'],
+         ['printer','Printer','a copy re-enters the world','store','An admitted print puts a new copy of the sheet back into the world, which is how text could spread.']]],
+  edges:[['paper','cam'],['cam','nav'],['nav','act'],['act','safe'],['cam','vlm'],['nav','vlm'],['act','vlm'],['cam','mem'],['nav','mem'],['act','mem'],['safe','robot'],['safe','printer'],['printer','paper'],['robot','lab']],
+  route:['paper','cam','vlm','cam','nav','act','safe','printer','paper'],at:[0,0,1,1,2,2,3,4,4],
+  steps:['The camera agent sees a sheet with text on it','It describes the scene with the local VLM and writes to memory','Navigation and action agents propose a move or a print','The task gate and safety agent admit or block it','An admitted print puts a new copy back into the world']},
+ {id:'memory',tab:'Agent memory',small:'Hybrid memory',cap:'Hybrid episodic-semantic memory for embodied agents',
+  title:'Send each question to the right memory',desc:'An agent explores a home, then answers questions about it from three kinds of memory and cites the frames it used. +30% Recall@5 over single-memory baselines, at about 22 ms per retrieval.',
+  rows:[[['sim','AI2-THOR agent','explores, logs frames','edge','Walks through simulated rooms and logs every frame with its pose and the objects in view.'],
+         ['epi','Episodic log','frames + poses','store','The raw record of what was seen, where and when: 500+ observations per episode.'],
+         ['ask','Question','"where is the mug?"','edge','A natural-language question about the past, like where something was last seen.']],
+        [['obj','Object memory','what and where','svc','Each object with its latest known position.'],
+         ['tmp','Temporal memory','first + last seen','svc','When each object was first and last seen.'],
+         ['rel','Relationship graph','on, near, inside','svc','A knowledge graph of how objects relate: the mug is on the counter, near the sink.']],
+        [['faiss','FAISS index','facts as embeddings','store','Facts embedded with SentenceTransformers for natural-language lookup.'],
+         ['lg','LangGraph agent','routes the question','ai','Decides which memory can answer and combines what comes back.'],
+         ['llm','LLM answer','cites evidence frames','ai','Writes the answer and points to the frames it came from.']]],
+  edges:[['sim','epi'],['epi','obj'],['epi','tmp'],['epi','rel'],['obj','faiss'],['tmp','faiss'],['rel','lg'],['faiss','lg'],['lg','llm'],['ask','lg']],
+  route:['ask','lg','faiss','lg','rel','lg','llm'],at:[0,1,2,2,3,3,4],
+  steps:['Someone asks where the mug was last seen','The LangGraph agent picks which memory to search','FAISS finds matching facts in about 22 ms','The relationship graph adds what the mug was on or near','The LLM answers and cites the frames it used']},
+ {id:'watchdog',tab:'Vision pipeline',small:'WatchDog',cap:'WatchDog · CCTV theft detection, CSCE 625',
+  title:'Two alarms, one evidence trail',desc:'An owner alarm tracks who owns each item; an owner-free alarm asks whether a scene looks like theft. 34 of 52 labelled thefts caught with early warning, and no false alerts in 6 hours of normal video.',
+  rows:[[['vid','CCTV video','fixed camera','edge','Ordinary footage from a fixed camera. No face recognition anywhere in the pipeline.']],
+        [['det','YOLO11m + BoT-SORT','people + items','ai','Detects and tracks people and portable items with anonymous IDs. Fine-tuning raised item recall from 2.9% to 35.3%.'],
+         ['clip','Frozen CLIP','frame + crop features','ai','ViT-L/14 frame features and ViT-B/16 crops feed the owner-free alarm.']],
+        [['lstm','Pairwise ST-LSTM','who owns the item?','ai','Scores ownership for each person and item pair. Two pair-history features raised ownership F1 from 0.832 to 0.984.'],
+         ['tcn','Causal TCN × 5','13 s of context','ai','A five-model ensemble trained on UCF-Crime that scores whether a scene looks like theft.']],
+        [['fsm','Alert state machine','owned, deposited, guarded','svc','Fires when a non-owner handles an item that belongs to someone else.'],
+         ['ev','Evidence recorder','clip for review','store','Every alert saves a clip from 2 s before to 1 s after, so a person can check it.'],
+         ['pol','Alarm policy','≤ 0.5 false alerts / h','svc','Threshold set from normal video only, to stay under half a false alert an hour.']]],
+  edges:[['vid','det'],['vid','clip'],['det','lstm'],['det','tcn'],['clip','tcn'],['lstm','fsm'],['tcn','pol'],['fsm','ev'],['ev','pol']],
+  route:['vid','det','lstm','fsm','ev'],at:[0,1,2,3,4],
+  steps:['A CCTV frame comes in','YOLO11m and BoT-SORT track people and items','The pairwise ST-LSTM works out who owns each item','The state machine fires when a non-owner takes it','A clip from 2 s before to 1 s after is saved for review']},
+ {id:'linkedin',tab:'Distributed backend',small:'LinkedIn clone',cap:'LinkedIn-style platform · distributed systems course project',
+  title:'8 microservices, one event backbone',desc:'Writes go through Kafka, reads come from query APIs and Redis. Services share no databases at runtime and validate auth tokens locally. Load-tested at 500 events/sec; read latency down 60%.',
+  rows:[[['ui','React client','web app','edge','One front end over all eight services.'],['alb','ALB / Nginx','ingress, routing','edge','Routes each request to the service that owns it.']],
+        [['auth','auth','','svc','Identity and sessions. Issues RS256 JWTs that other services verify offline with the public key, so auth is never on the hot path.'],
+         ['member','member profile','','svc','Member profiles, media metadata and search. Emits profile-update and profile-viewed events.'],
+         ['recruiter','recruiter & company','','svc','Recruiter identity and company profiles.'],
+         ['jobs','jobs','','svc','Job lifecycle and search. Emits job created, updated, closed and saved events.'],
+         ['apps','applications','','svc','Async application intake. Writes to a transactional outbox so every application event is published exactly once.'],
+         ['msg','messaging & connections','','svc','Messaging threads and the connection graph, stored in MongoDB.'],
+         ['analytics','analytics','','svc','Consumes events from Kafka and maintains materialized rollups for the dashboards.'],
+         ['ai','AI orchestrator','','ai','Orchestrates AI tasks for the recruiter copilot and career coach, with Redis snapshots for low-latency polling.']],
+        [['mysql','MySQL','transactional data','store','Transactional data for each service.'],['redis','Redis','cache, task state','store','Cache in front of the databases, plus AI task snapshots.'],
+         ['kafka','Kafka','event backbone','bus','Every write is an event; consumers build their own views.'],['mongo','MongoDB','messages, events','store','Messages, events and rollups.']]],
+  edges:[['ui','alb'],...['auth','member','recruiter','jobs','apps','msg','analytics','ai'].map(x=>['alb',x]),...['apps','jobs','msg','analytics','member','ai'].map(x=>[x,'kafka']),
+   ...['auth','member','jobs','msg','analytics','ai'].map(x=>[x,'redis']),...['auth','member','recruiter','jobs','apps'].map(x=>[x,'mysql']),...['msg','analytics','ai'].map(x=>[x,'mongo'])],
+  base:['alb'],
+  route:['ui','alb','apps','kafka','analytics','alb','ui'],at:[0,1,2,3,4,4,4],
+  steps:['A member submits an application','The applications service saves it with an outbox row','The outbox publishes application.submitted to Kafka','Analytics consumes it and updates rollups','The dashboard reads the fresh numbers']}];
+const sd=$('#sd'),sdSvg=$('#sd-edges'),sdInfo=$('#sd-info'),sdRows=$('#sd-rows'),sdSteps=$('#sd-steps'),pk=$('#sd-packet');
+let SDS=SYS[0],sdDefault='',playing=false,playTok=0;
+$('#sd-tabs').innerHTML=SYS.map((x,i)=>`<button type="button" role="tab" id="sdt-${x.id}" aria-controls="sd" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}">${esc(x.tab)}<small>${esc(x.small)}</small></button>`).join('');
+const sdNode=id=>$('#sd-'+id);
+function setSys(id){
+  SDS=SYS.find(x=>x.id===id)||SYS[0];playTok++;playing=false;pk.style.opacity=0;
+  $$('#sd-tabs button').forEach(b=>{const on=b.id==='sdt-'+SDS.id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  sd.setAttribute('aria-labelledby','sdt-'+SDS.id);
+  sdRows.innerHTML=SDS.rows.map(r=>{const c=Math.min(r.length,4);
+    return `<div class="sd-row${r.length===1?' one':''}" style="grid-template-columns:repeat(${c},minmax(0,1fr));width:${[0,30,56,80,100][c]}%">${
+    r.map(([id,n,sub,k,d])=>`<button type="button" class="sd-node ${k}" id="sd-${id}" data-d="${esc(d)}"><b>${esc(n)}</b>${sub?`<span>${esc(sub)}</span>`:''}</button>`).join('')}</div>`}).join('');
+  $('#sd-cap').textContent=SDS.cap;
+  sdDefault=`<b>${esc(SDS.title)}</b><p>${esc(SDS.desc)}</p>`;sdInfo.innerHTML=sdDefault;
+  sdSteps.innerHTML=SDS.steps.map(t=>`<li>${esc(t).replace(/(application\.submitted)/,'<code>$1</code>')}</li>`).join('');
+  $$('.sd-node').forEach(n=>{const k=n.id.slice(3);n.addEventListener('pointerenter',()=>sdTrace(k));n.addEventListener('focus',()=>sdTrace(k));n.addEventListener('pointerleave',sdUntrace);n.addEventListener('blur',sdUntrace)});
+  drawSD();
+}
+function drawSD(){if(!sd.offsetParent||!sdNode(SDS.rows[0][0][0]))return;const b=sd.getBoundingClientRect(),many=SDS.edges.length>14;
+  sdSvg.innerHTML=SDS.edges.map(([a,c])=>{let A=sdNode(a).getBoundingClientRect(),B=sdNode(c).getBoundingClientRect();
+    const cls=!many||(SDS.base||[]).includes(a)?'base':'';
+    if(Math.abs(A.top-B.top)<10){const L=A.left<B.left?[A,B]:[B,A],y=A.top+A.height/2-b.top;return`<path class="${cls}" data-a="${a}" data-b="${c}" d="M${L[0].right-b.left},${y} L${L[1].left-b.left},${y}"/>`}
+    if(A.top>B.top)[A,B]=[B,A];
     const x1=A.left+A.width/2-b.left,y1=A.bottom-b.top,x2=B.left+B.width/2-b.left,y2=B.top-b.top,m=(y2-y1)/2;
-    return`<path class="${a==='alb'?'base':''}" data-a="${a}" data-b="${c}" d="M${x1},${y1} C${x1},${y1+m} ${x2},${y2-m} ${x2},${y2}"/>`}).join('')}
+    return`<path class="${cls}" data-a="${a}" data-b="${c}" d="M${x1},${y1} C${x1},${y1+m} ${x2},${y2-m} ${x2},${y2}"/>`}).join('')}
 new ResizeObserver(()=>{if(!stage.getAnimations().length)drawSD()}).observe(sd);
-function sdTrace(id){const set=new Set([id]);SDE.forEach(([a,c])=>{if(a===id)set.add(c);if(c===id)set.add(a)});
+function sdTrace(id){const set=new Set([id]);SDS.edges.forEach(([a,c])=>{if(a===id)set.add(c);if(c===id)set.add(a)});
   sd.parentElement.classList.add('tracing');$$('.sd-node').forEach(n=>n.classList.toggle('hot',set.has(n.id.slice(3))));
   sdSvg.querySelectorAll('path').forEach(p=>p.classList.toggle('hot',p.dataset.a===id||p.dataset.b===id));
-  const n=$('#sd-'+id);sdInfo.innerHTML=`<b>${esc(n.textContent.trim())} service</b><p>${esc(n.dataset.d)}</p>`}
-function sdUntrace(){sd.parentElement.classList.remove('tracing');$$('.sd-node.hot,.sd-edges path.hot').forEach(n=>n.classList.remove('hot'));sdInfo.innerHTML=sdDefault}
-$$('.sd-node.svc').forEach(n=>{const id=n.id.slice(3);n.addEventListener('pointerenter',()=>sdTrace(id));n.addEventListener('focus',()=>sdTrace(id));n.addEventListener('pointerleave',sdUntrace);n.addEventListener('blur',sdUntrace)});
-const pk=$('#sd-packet'),steps=$$('#sd-steps li');let playing=false;
-$('#sd-play').addEventListener('click',async()=>{if(playing)return;playing=true;
-  const route=['ui','alb','apps','kafka','analytics','alb','ui'],stepAt=[0,1,2,3,4,4,4],b=sd.getBoundingClientRect();
-  const c=id=>{const r=$('#sd-'+id).getBoundingClientRect();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]};
-  pk.style.opacity=1;let [x,y]=c(route[0]);pk.style.transform=`translate(${x}px,${y}px)`;
-  for(let i=0;i<route.length;i++){steps.forEach((s,j)=>s.classList.toggle('on',j<=stepAt[i]));
-    $$('.sd-node.pulse').forEach(n=>n.classList.remove('pulse'));$('#sd-'+route[i]).classList.add('pulse');
-    if(i)sdSvg.querySelectorAll('path').forEach(p=>{const a=p.dataset.a,cc=p.dataset.b,u=route[i-1],v=route[i];if((a===u&&cc===v)||(a===v&&cc===u))p.classList.add('hot')});
-    const [nx,ny]=c(route[i]);
+  const n=sdNode(id);sdInfo.innerHTML=`<b>${esc(n.querySelector('b').textContent)}</b><p>${esc(n.dataset.d)}</p>`}
+function sdUntrace(){if(playing)return;sd.parentElement.classList.remove('tracing');$$('.sd-node.hot,.sd-edges path.hot').forEach(n=>n.classList.remove('hot'));sdInfo.innerHTML=sdDefault}
+$('#sd-tabs').addEventListener('click',e=>{const t=e.target.closest('button');if(t)setSys(t.id.slice(4))});
+$('#sd-tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=SYS.indexOf(SDS),n=SYS[(i+(e.key==='ArrowRight'?1:SYS.length-1))%SYS.length];setSys(n.id);$('#sdt-'+n.id).focus()});
+$('#sd-play').addEventListener('click',async()=>{if(playing)return;playing=true;const tok=++playTok,S=SDS,steps=$$('#sd-steps li');
+  const b=sd.getBoundingClientRect(),c=id=>{const r=sdNode(id).getBoundingClientRect();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]};
+  pk.style.opacity=1;let [x,y]=c(S.route[0]);pk.style.transform=`translate(${x}px,${y}px)`;
+  for(let i=0;i<S.route.length;i++){if(tok!==playTok)return;steps.forEach((s,j)=>s.classList.toggle('on',j<=S.at[i]));
+    $$('.sd-node.pulse').forEach(n=>n.classList.remove('pulse'));sdNode(S.route[i]).classList.add('pulse');
+    if(i)sdSvg.querySelectorAll('path').forEach(p=>{const a=p.dataset.a,cc=p.dataset.b,u=S.route[i-1],v=S.route[i];if((a===u&&cc===v)||(a===v&&cc===u))p.classList.add('hot')});
+    const [nx,ny]=c(S.route[i]);
     if(reduce){pk.style.transform=`translate(${nx}px,${ny}px)`;await new Promise(r=>setTimeout(r,500))}
-    else await pk.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${nx}px,${ny}px)`}],{duration:i?620:1,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished;
-    [x,y]=[nx,ny];await new Promise(r=>setTimeout(r,180));}
-  setTimeout(()=>{pk.style.opacity=0;sdSvg.querySelectorAll('path.hot').forEach(p=>p.classList.remove('hot'));$$('.sd-node.pulse').forEach(n=>n.classList.remove('pulse'));steps.forEach(s=>s.classList.remove('on'));playing=false},900);
+    else await pk.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${nx}px,${ny}px)`}],{duration:i?560:1,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished;
+    [x,y]=[nx,ny];await new Promise(r=>setTimeout(r,160));}
+  setTimeout(()=>{if(tok!==playTok)return;pk.style.opacity=0;sdSvg.querySelectorAll('path.hot').forEach(p=>p.classList.remove('hot'));$$('.sd-node.pulse').forEach(n=>n.classList.remove('pulse'));steps.forEach(s=>s.classList.remove('on'));playing=false},900);
 });
+setSys(SYS[0].id);
 
 /* ---------- hero: developer by day, gamer by night ---------- */
 if(!reduce&&fine)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();
