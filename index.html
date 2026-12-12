@@ -9,7 +9,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+<script>try{const q=new URLSearchParams(location.search).get('look');if(q)localStorage.setItem('look',q);if(localStorage.getItem('look')==='min')document.documentElement.classList.add('min')}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --page:#17183B;--panel:#25275E;--panel2:#141538;--ink:#06060F;
@@ -701,6 +702,112 @@ footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-weight:700;
   *,*::before,*::after{animation:none!important;transition:none!important}
   .node{opacity:1!important}
 }
+
+/* ================= minimalist look (html.min) =================
+   Same site, quieter: flat surfaces, no tilts or offset shadows, one accent.
+   The name and the character stay bold; everything around them steps back. */
+html.min{--page:#101129;--panel:#171936;--panel2:#171936;--line:rgba(255,255,255,.09);--muted:#9C9EC2;
+  --body:'Instrument Sans',system-ui,sans-serif}
+html.min body{background:var(--page);font-size:16.5px;line-height:1.6}
+html.min .bgfx>i{background:#101129!important;-webkit-mask:none;mask:none}
+html.min .bgfx .bg-home{background:radial-gradient(900px 600px at 85% -10%,rgba(242,85,122,.10),transparent 60%),#101129!important}
+html.min .bgfx .bg-contact{background:radial-gradient(420px 420px at var(--mx,70%) var(--my,30%),rgba(255,216,77,.06),transparent 70%),#101129!important}
+html.min *,html.min *::before,html.min *::after{text-shadow:none!important}
+/* nav */
+html.min .nav{background:rgba(16,17,41,.88);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+html.min .logo{font-size:28px;color:#fff}
+html.min .lnk{transform:none;font:600 15px/1 var(--body);letter-spacing:.01em;padding:9px 12px;border-radius:8px;color:var(--muted)}
+html.min .lnk:hover{background:rgba(255,255,255,.06);color:#fff}
+html.min .lnk.active{background:none;color:#fff;box-shadow:inset 0 -2px 0 var(--yellow);border-radius:0}
+html.min .sub-menu{background:#1B1D40;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.4);transform:translateY(8px)}
+html.min .has-sub:hover .sub-menu,html.min .has-sub:focus-within .sub-menu{transform:none}
+html.min .sub-menu::before{display:none}
+html.min .sub-menu a{color:#E6E5F5;font-weight:500}
+html.min .sub-menu a:hover,html.min .sub-menu a:focus-visible{background:rgba(255,255,255,.07)}
+html.min .progress{height:2px}
+/* buttons, chips, tags: flat, square-ish, no skew */
+html.min .btn,html.min .btn.sm,html.min .btn.alt{transform:none;border:1px solid transparent;border-radius:10px;box-shadow:none;font:600 15.5px/1 var(--body);letter-spacing:0;padding:12px 18px}
+html.min .btn.sm{padding:9px 14px;font-size:14.5px}
+html.min .btn:hover,html.min .btn:active{transform:translateY(-1px);box-shadow:none}
+html.min .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+html.min .social a,html.min .mini,html.min .proj-tabs a,html.min .case-open,html.min .sk-chip,html.min .topics span{transform:none!important;box-shadow:none!important;border-width:1px!important;border-radius:999px;font-family:var(--body);font-weight:600;letter-spacing:0}
+html.min .social a,html.min .mini{font-size:14.5px;padding:9px 14px}
+html.min .proj-tabs a{font-size:14.5px;padding:9px 15px;border-color:var(--line);color:var(--muted)}
+html.min .proj-tabs a[aria-current="page"]{background:#fff;color:#101129;border-color:#fff}
+html.min .tags a,html.min .tags span{transform:none;border:0;background:rgba(255,255,255,.06);border-radius:6px;font:500 12.5px/1 var(--body);color:#C9C8E2;padding:6px 9px}
+html.min .tags a{color:var(--cyan);background:rgba(93,217,234,.08)}
+html.min .links a{font:600 15px/1 var(--body);letter-spacing:0;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,216,77,.6);text-underline-offset:5px}
+/* titles, captions */
+html.min .sec-title{font-size:clamp(42px,5.6vw,68px);color:#fff;margin-bottom:14px}
+html.min .caption-box,html.min .hero-meta{transform:none;background:none;border:0;box-shadow:none;padding:0;color:var(--muted);font-weight:400;font-size:17.5px}
+html.min .hero-meta{font-size:15px;color:var(--yellow);font-weight:600}
+html.min .name{-webkit-text-stroke:0;font-size:clamp(60px,9vw,116px)}
+html.min .group-h{font-size:28px}
+html.min .group-h a{color:#fff}
+/* panels: flat cards with a hairline border */
+html.min .ink{filter:none}
+html.min .ink>i,html.min .day .ink>i,html.min .night .ink>i,html.min .compose .ink>i{clip-path:none;background:var(--panel)!important;border:1px solid var(--line);border-radius:16px}
+html.min .card:hover,html.min .channel:hover,html.min .art,html.min .art:hover,html.min .contact-list a:hover,html.min .contact-list button:hover{transform:none}
+html.min .card.has-case:hover .ink>i{border-color:rgba(255,255,255,.22)}
+html.min .cat{transform:none;margin:0 0 12px;background:none;border:0;box-shadow:none;padding:0;color:var(--yellow);font:600 13px/1 var(--body);letter-spacing:.02em}
+html.min .card h3{font-size:32px;color:#fff}
+html.min .card .desc{color:#CFCEE6}
+html.min .card .result{color:#fff;font-weight:600}
+html.min .card .result::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--yellow);margin:0 9px 2px 0}
+html.min .sticker{position:static;display:block;width:auto;height:auto;padding:0;margin:0 0 10px;transform:none;filter:none;font:600 13px/1 var(--body);color:#FFD84D}
+html.min .sticker::before{display:none}
+html.min .vbox{filter:none}
+html.min .vthumb,html.min .vplayer{clip-path:none;border-radius:12px}
+html.min .vthumb::after{display:none}
+html.min .vcap{transform:none;box-shadow:none;border:0;border-radius:6px;font:600 13px/1 var(--body);letter-spacing:0}
+html.min .play{filter:none}
+html.min .play::before{clip-path:none;border-radius:50%;background:#fff}
+html.min .play{width:64px;height:64px;transform:translate(-50%,-50%)}
+html.min .vthumb:hover .play{transform:translate(-50%,-50%) scale(1.06)}
+html.min .when,html.min .when-cap,html.min .game .tagl,html.min .use .gain,html.min .recent,html.min .char-bubble,html.min .city-hint{transform:none;box-shadow:none;border-radius:10px}
+html.min .when{font:600 14px/1.2 var(--body);background:rgba(255,216,77,.12);color:var(--yellow);border:0}
+html.min .recent{background:#1B1D40;color:#E6E5F5;border:1px solid var(--line)}
+html.min .sd-node,html.min .node{transform:translate(-50%,0)!important;box-shadow:none;border-width:1px;border-radius:10px}
+html.min .sd-node{transform:none!important}
+html.min .sd-info{border-radius:12px;box-shadow:none;border:0}
+html.min .sheet{transform:none;box-shadow:0 30px 80px rgba(0,0,0,.5);border:0;border-radius:12px}
+html.min .close{box-shadow:none;border:1px solid var(--line);background:#1B1D40;color:#fff;font:400 20px/1 var(--body)}
+/* case files */
+html.min .cf{background:#14162F;border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+html.min .cf h2{font-size:clamp(36px,4.4vw,52px)}
+html.min .cf-h{font:600 13px/1 var(--body);letter-spacing:.08em;color:var(--muted);text-transform:none}
+html.min .cf-pts li::before{width:6px;height:6px;border:0;border-radius:50%;transform:none;top:.62em;background:var(--yellow)}
+html.min .cf-stats span,html.min .cf-stats span:nth-child(2n){transform:none;box-shadow:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;border-radius:8px;font-weight:600}
+html.min .cf-shot{border:1px solid var(--line);box-shadow:none;border-radius:12px}
+html.min .cf-shot figcaption{border-top:1px solid var(--line);background:transparent}
+html.min .cf-dia{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.15)}
+html.min .cf-node,html.min .cf-node.k-ui,html.min .cf-node.k-ai,html.min .cf-node.k-store,html.min .cf-node.k-ext,html.min .cf-node.k-in{transform:none;box-shadow:none;border:1px solid var(--line);border-radius:10px;background:#1D1F45}
+html.min .cf-node b{font:600 14.5px/1.2 var(--body);letter-spacing:0}
+html.min .cf-node.k-in b{color:#fff}html.min .cf-node.k-in span{color:var(--muted)}
+html.min .cf-node.k-in{border-color:rgba(255,216,77,.5)}html.min .cf-node.k-ai{border-color:rgba(159,123,255,.55)}html.min .cf-node.k-store{border-color:rgba(59,167,118,.55)}html.min .cf-node.k-ext{border-color:rgba(242,85,122,.5)}html.min .cf-node.k-ui{border-color:rgba(93,217,234,.5)}
+html.min .cf-node:hover,html.min .cf-node:focus-visible,html.min .cf-node.hot{transform:none;box-shadow:none;border-color:var(--yellow)}
+html.min .cf-key i{border:0;border-radius:3px}
+html.min .cf-nav{border-top:1px solid var(--line)}
+html.min .cf-nav button{font:600 15px/1.2 var(--body)}
+/* hero in the minimal look: day is a light surface, night a dark one */
+html.min .side.night{margin-left:16px}
+html.min .day .ink>i{background:#ECEAF6!important;border-color:transparent}
+html.min .night .ink>i{background:#191A3A!important}
+html.min .when-cap{transform:none;box-shadow:none;border:0;border-radius:999px;font:600 13px/1 var(--body);letter-spacing:.02em;padding:7px 12px}
+html.min .day .when-cap{background:#101129;color:#fff}
+html.min .side h2{font-size:clamp(48px,5vw,68px)}
+html.min .side .lead{font-weight:400}
+html.min .code{transform:none;box-shadow:none;border-radius:10px;background:#101129}
+html.min .hud{box-shadow:none;border-width:1px;border-radius:12px}
+html.min .hud b{font-size:30px}
+html.min .day .btn{background:#101129;color:#fff}
+html.min .night .btn{background:var(--violet);color:#fff}
+html.min .hero[data-mode="day"] .side.night,html.min .hero[data-mode="night"] .side.day{opacity:.85}
+html.min .compose .ink>i{background:#ECEAF6!important;border-color:transparent}
+/* the look switch */
+.look-toggle{all:unset;cursor:pointer;margin-left:10px;font:600 13px/1 var(--body);color:var(--muted);padding:8px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;white-space:nowrap}
+.look-toggle:hover{color:#fff;border-color:rgba(255,255,255,.45)}
+.look-toggle:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -724,6 +831,7 @@ footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-weight:700;
       <li><a class="lnk" data-p="contact" href="#contact">Contact</a></li>
     </ul>
     <button class="btn sm open-resume" type="button" data-label="READ!">Résumé</button>
+    <button class="look-toggle" type="button" id="look-toggle"></button>
   </div>
 </nav>
 <div class="progress" id="progress"></div>
@@ -939,10 +1047,11 @@ footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-weight:700;
       <article class="card panel" data-cat="physical" id="p-watchdog">
         <div class="cat">Physical AI &amp; vision</div>
         <h3>WatchDog</h3>
-        <p class="sub">Campus CCTV theft-risk detection</p>
-        <p class="desc">A research prototype that tracks people and portable items and remembers who owns a bag after it's set down. It raises reviewable theft-risk alerts with evidence clips. A second, owner-free anomaly alarm is trained on UCF-Crime using CLIP ViT-L/14 and ViT-B/16 features.</p>
-        <ul class="tags"><li>Python</li><li>YOLO11</li><li>BoT-SORT</li><li>CLIP</li><li>PyTorch</li></ul>
-        <div class="links"><a href="https://github.com/Tanu1007/WatchDog" target="_blank" rel="noopener" data-label="CODE!">Code</a></div>
+        <p class="sub">Dual-path CCTV theft detection · CSCE 625, with Dushyant Betala and Ankita Dan</p>
+        <p class="desc">Two alarms that flag possible theft in CCTV footage and save an evidence clip for review. One remembers who owns a bag and alerts when someone else takes it; the other spots theft when no owner is visible, using CLIP features and a causal model trained on UCF-Crime.</p>
+        <p class="result">34 of 52 labelled thefts caught with early warning, and no false alerts in 6 hours of normal video.</p>
+        <ul class="tags"><li>Python</li><li>YOLO11</li><li>BoT-SORT</li><li>BiLSTM</li><li>CLIP</li><li>PyTorch</li></ul>
+        <div class="links"><a href="reports/watchdog-report.pdf" target="_blank" rel="noopener" data-label="READ!">Read the report (PDF)</a><a href="https://github.com/Tanu1007/WatchDog" target="_blank" rel="noopener" data-label="CODE!">Code</a></div>
       </article>
 
       <h3 class="group-h" data-cat="se"><a href="#projects/software">Software engineering</a><span>3 projects</span></h3>
@@ -2031,16 +2140,20 @@ var CASES={
    [['lg','LangGraph agent','routes the question','ai'],['llm','LLM answer','cites evidence frames','ai']]],
   edges:[['sim','epi'],['epi','obj'],['epi','tmp'],['epi','rel'],['obj','faiss'],['tmp','faiss'],['rel','faiss'],['faiss','lg'],['rel','lg'],['lg','llm']]},
  watchdog:{
-  pts:['YOLO11 detects people and bags; BoT-SORT keeps a stable ID for each across frames.',
-   'Rules bind an item to the person it moves with and remember the owner after it is set down.',
-   'A sustained interaction by someone else raises one alert, with an evidence clip from 2 s before to 1 s after.',
-   'A second, owner-free alarm scores each second with CLIP features, trained on UCF-Crime CCTV footage.'],
-  rows:[[['vid','CCTV video','recorded footage','in']],
-   [['yolo','YOLO11','people + bags'],['clip','CLIP features','ViT-L/14 frame, ViT-B/16 crops','ai']],
-   [['trk','BoT-SORT','stable track IDs'],['ano','Anomaly scorer','5-fold ensemble, UCF-Crime','ai']],
-   [['own','Ownership rules','who set the bag down']],
-   [['alert','Alert + evidence clip','for a human to review','store']]],
-  edges:[['vid','yolo'],['vid','clip'],['yolo','trk'],['yolo','clip'],['clip','ano'],['trk','own'],['own','alert'],['ano','alert']]},
+  pts:['Two alarms, one output. An owner alarm asks "is someone taking an item that belongs to somebody else?"; an owner-free scene alarm asks "does this look like theft?"',
+   'Owner alarm: YOLO11m + BoT-SORT track people and items, a pairwise BiLSTM scores who owns each item, and a state machine alerts when a non-owner handles it.',
+   'Two pair-history features fixed owners who stand still next to their bag: ownership F1 rose from 0.832 to 0.984.',
+   'Scene alarm: frozen CLIP features feed a five-model causal TCN ensemble trained on UCF-Crime, with its threshold set from normal video only to stay under 0.5 false alerts an hour.',
+   'Every alert saves a clip from 2 s before to 1 s after for a human to review. No face recognition.'],
+  stats:['34 of 52 thefts caught with early warning','0 false alerts in 6 h of normal video','Item recall 2.9% → 35.3% after fine-tuning'],
+  shots:[{fit:1,src:'reports/watchdog-arch.jpg',cap:'Architecture from the report: owner alarm on top, scene alarm below.'},
+   {src:'reports/watchdog-cover.jpg',cap:'Technical report, CSCE 625, with Dushyant Betala and Ankita Dan.',href:'reports/watchdog-report.pdf'}],
+  rows:[[['vid','CCTV video','fixed camera','in']],
+   [['det','YOLO11m + BoT-SORT','people + items, anonymous IDs'],['clip','Frozen CLIP','ViT-L/14 frame + ViT-B/16 crops','ai']],
+   [['lstm','Pairwise ST-LSTM','who owns the item?','ai'],['tcn','Causal TCN \u00d7 5','13 s of context','ai']],
+   [['fsm','Alert state machine','owned \u2192 deposited \u2192 guarded'],['pol','Alarm policy','\u03c4 = 0.825, \u2264 0.5 false/h']],
+   [['ev','Evidence recorder','events.json + clip for review','store']]],
+  edges:[['vid','det'],['vid','clip'],['det','lstm'],['det','tcn'],['clip','tcn'],['lstm','fsm'],['tcn','pol'],['fsm','ev'],['pol','ev']]},
  linkedin:{
   pts:['8 FastAPI services behind one ingress: auth, profiles, recruiters, jobs, applications, messaging, analytics and an AI orchestrator.',
    'Writes go through Kafka: a request emits an event, a consumer persists it, analytics roll up from the stream.',
@@ -2089,7 +2202,7 @@ function cfShot(sh,name){
   if(sh.video)return `<figure class="cf-shot"><button class="vthumb" type="button" data-video="${sh.video}" aria-label="Play the ${esc(name)} demo video">
     <img src="https://i.ytimg.com/vi/${sh.video}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span><span class="vcap">Watch the demo</span></button>
     <figcaption>${esc(sh.cap)}</figcaption></figure>`;
-  return `<figure class="cf-shot"><a href="${sh.src}" target="_blank" rel="noopener"><img src="${sh.src}" alt="${esc(sh.cap)}" loading="lazy"></a><figcaption>${esc(sh.cap)}</figcaption></figure>`;
+  return `<figure class="cf-shot"><a href="${sh.href||sh.src}" target="_blank" rel="noopener"><img src="${sh.src}" alt="${esc(sh.cap)}" loading="lazy"${sh.fit?` style="object-fit:contain;background:#fff"`:''}></a><figcaption>${esc(sh.cap)}</figcaption></figure>`;
 }
 function openCase(id){
   const C=CASES[id],card=document.getElementById('p-'+id);if(!C||!card)return;
@@ -2183,7 +2296,10 @@ caseIds.forEach(id=>{const card=document.getElementById('p-'+id);if(!card)return
 {const r=parse(location.hash);if(r.page==='projects'&&r.item&&CASES[r.item])openCase(r.item)}
 
 /* ---------- comic cursor, trail and click bursts (mouse only) ---------- */
-if(fine&&!reduce){
+/* switch between the comic look and the minimal one */
+{const t=$('#look-toggle'),m=document.documentElement.classList.contains('min');t.textContent=m?'Comic look':'Minimal look';t.title=m?'Switch to the comic design':'Switch to a quieter design';
+  t.addEventListener('click',()=>{try{localStorage.setItem('look',m?'comic':'min')}catch(e){}location.replace(location.pathname+location.hash)})}
+if(fine&&!reduce&&!document.documentElement.classList.contains('min')){
   document.documentElement.classList.add('has-cursor');
   const cur=document.createElement('div');cur.className='cursor';
   const dot=document.createElement('div');dot.className='cursor-dot';
