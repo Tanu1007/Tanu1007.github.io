@@ -626,8 +626,9 @@ footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-weight:700;
 .pdate::before{content:'';width:12px;height:12px;border:2px solid currentColor;border-radius:2px;box-shadow:inset 0 3px 0 currentColor}
 .pdate.now{color:#5BE39A}
 .card>.pdate{position:absolute;top:20px;right:26px;margin:0;z-index:2;white-space:nowrap}
+.card>.cat{max-width:calc(100% - 190px)}
 .card:has(>.sticker)>.pdate{right:210px}
-@media (max-width:640px){.card>.pdate,.card:has(>.sticker)>.pdate{position:static;display:flex;justify-content:flex-end;margin:-4px 0 10px}}
+@media (max-width:640px){.card>.cat{max-width:none}.card>.pdate,.card:has(>.sticker)>.pdate{position:static;display:flex;justify-content:flex-end;margin:-4px 0 10px}}
 .pdate.now::before{border-radius:50%;box-shadow:none;background:currentColor;width:9px;height:9px;border:0;animation:livepulse 1.6s ease-out infinite}
 @keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(91,227,154,.6)}100%{box-shadow:0 0 0 9px rgba(91,227,154,0)}}
 .ptl{margin:80px 0 0;padding-top:30px;border-top:3px solid rgba(255,255,255,.12)}
@@ -1251,7 +1252,7 @@ html.look-swap *{transition:none!important}
       </article>
 
       <article class="card panel" data-cat="se" id="p-bookmyevent">
-        <div class="cat">Software engineering · team project</div>
+        <div class="cat">Software engineering</div>
         <div class="vbox"><button class="vthumb" type="button" data-video="r4xo1mB4VUE" data-label="PLAY!" aria-label="Play the BookMyEvent demo video">
           <img src="https://i.ytimg.com/vi/r4xo1mB4VUE/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
           <span class="play" aria-hidden="true"></span><span class="vcap">Watch the demo</span>
@@ -1268,7 +1269,7 @@ html.look-swap *{transition:none!important}
       </article>
 
       <article class="card panel" data-cat="se" id="p-studybuddy">
-        <div class="cat">Software engineering · with Ankita Dan</div>
+        <div class="cat">Software engineering</div>
         <div class="vbox"><button class="vthumb" type="button" data-video="WsOoA1N_EkM" data-label="PLAY!" aria-label="Play the StudyBuddy demo video">
           <img src="https://i.ytimg.com/vi/WsOoA1N_EkM/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
           <span class="play" aria-hidden="true"></span><span class="vcap">Watch the demo</span>
