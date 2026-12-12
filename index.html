@@ -615,10 +615,10 @@ footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-weight:700;
 .pdate.now{color:#5BE39A}
 .pdate.now::before{border-radius:50%;box-shadow:none;background:currentColor;width:9px;height:9px;border:0;animation:livepulse 1.6s ease-out infinite}
 @keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(91,227,154,.6)}100%{box-shadow:0 0 0 9px rgba(91,227,154,0)}}
-.ptl{margin:-14px 0 52px}
+.ptl{margin:80px 0 0;padding-top:30px;border-top:3px solid rgba(255,255,255,.12)}
 .ptl-h{display:flex;align-items:baseline;gap:14px;font:30px/1 var(--display);letter-spacing:.05em;color:#fff;margin-bottom:16px}
 .ptl-h span{font:700 14px/1 var(--body);color:var(--muted);letter-spacing:0}
-.ptl-box{position:relative;padding:14px 0 8px;overflow:hidden}
+.ptl-box{position:relative;padding:24px 0 8px;overflow:hidden}
 .ptl-months{position:relative;display:grid;border-top:3px solid rgba(255,255,255,.55);margin-bottom:12px}
 .ptl-months span{font:16px/1 var(--display);letter-spacing:.06em;color:var(--muted);padding:8px 0 0 6px;border-left:2px solid rgba(255,255,255,.18)}
 .ptl-lanes{position:relative;display:grid;row-gap:8px;align-items:center}
@@ -635,7 +635,7 @@ html.min .ptl-lab{font:600 13.5px/1 var(--body)}
 .ptl-bar.now{border-right:0;padding-right:26px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
 .ptl-bar.now::after{content:'';position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--ink)}
 .ptl-bar.dim{opacity:.28}
-.ptl-today{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #5BE39A;pointer-events:none}
+.ptl-today{position:absolute;top:18px;bottom:0;width:0;border-left:2px dashed #5BE39A;pointer-events:none}
 .ptl-today b{position:absolute;top:-8px;left:6px;font:700 12px/1 var(--body);color:#5BE39A;white-space:nowrap}
 .ptl-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font:700 13px/1 var(--body);color:var(--muted)}
 .ptl-key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px;border:2px solid var(--ink);background:var(--c)}
@@ -646,6 +646,35 @@ html.min .ptl-months{border-top:1px solid rgba(255,255,255,.15)}
 html.min .ptl-months span{font:600 12.5px/1 var(--body);border-left-width:1px}
 html.min .ptl-key i{border:0;border-radius:3px}
 @media (max-width:700px){.ptl-lab{font-size:13px;padding:0 6px}.ptl-lab small{display:none}.ptl-today b{display:none}.ptl-months span{font-size:12px;padding-left:3px}.ptl-bar{font-size:13px;padding:0 7px;height:30px}.ptl-bar small{display:none}}
+
+/* stack layers */
+.st-intro{font-weight:700;color:var(--muted);margin:-4px 0 18px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.st-legend{display:inline-flex;gap:8px;align-items:center;color:#DEDCF0;font-size:14px}
+.st-legend i{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.5);margin-left:6px}
+.st-legend i.used{background:var(--yellow);border-color:var(--ink);margin-left:0}
+.stack{list-style:none;position:relative;display:flex;flex-direction:column;gap:12px;padding-left:34px}
+.stack::before{content:'';position:absolute;left:10px;top:12px;bottom:18px;border-left:3px dashed rgba(255,255,255,.35)}
+.stack::after{content:'';position:absolute;left:3px;bottom:6px;border:8px solid transparent;border-top:12px solid rgba(255,255,255,.5)}
+.st-layer{position:relative;display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:12px 28px;align-items:center;padding:14px 18px;
+  background:rgba(23,25,54,.85);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.st-layer::before{content:'';position:absolute;left:-30px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--cyan);border:2.5px solid var(--ink)}
+.st-layer:hover{transform:translateX(4px);box-shadow:5px 5px 0 var(--cyan)}
+.st-name b{display:block;font:22px/1.05 var(--display);letter-spacing:.04em;color:#fff}
+.st-name span{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.35}
+.st-tools{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.st-tools li{font:700 14px/1 var(--body);padding:7px 10px;color:#DEDCF0;border:2px solid rgba(255,255,255,.3)}
+.st-tools li.used{background:var(--yellow);color:var(--ink);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+@media (max-width:820px){.st-layer{grid-template-columns:1fr}}
+html.min .st-layer{border:1px solid rgba(255,255,255,.1);box-shadow:none;border-radius:14px;background:#171936}
+html.min .st-layer:hover{box-shadow:none}
+html.min .st-layer::before{border:0;width:9px;height:9px;margin-top:-4.5px;left:-27px}
+html.min .stack::before{border-left:1px solid rgba(255,255,255,.18)}
+html.min .stack::after{display:none}
+html.min .st-name b{font:600 17px/1.2 var(--body)}
+html.min .st-tools li{border:1px solid rgba(255,255,255,.18);border-radius:999px;font-weight:500;font-size:13px}
+html.min .st-tools li.used{background:rgba(255,216,77,.14);color:var(--yellow);border-color:transparent;box-shadow:none}
+html.min .st-legend i{border-radius:4px;border-width:1px}
+html.min .st-legend i.used{background:rgba(255,216,77,.4);border:0}
 /* ---------- modal (résumé) ---------- */
 .modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow:auto;background:rgba(6,6,15,.78)}
 .modal.open{display:flex}
@@ -1033,11 +1062,6 @@ html.look-swap *{transition:none!important}
       <a href="#projects/dsa" data-r="dsa" data-label="GO!">DSA</a>
     </nav>
 
-    <section class="ptl" id="ptl" aria-labelledby="ptl-h">
-      <h3 class="ptl-h" id="ptl-h">Timeline<span>Pick a bar to open that project.</span></h3>
-      <div class="ptl-box"><div class="ptl-months" id="ptl-months"></div><div class="ptl-lanes" id="ptl-lanes"></div></div>
-      <div class="ptl-key" aria-hidden="true"><span style="--c:var(--yellow)"><i></i>AI agents &amp; LLMs</span><span style="--c:var(--cyan)"><i></i>Physical AI &amp; vision</span><span style="--c:#FF8FB0"><i></i>Software engineering</span><span style="color:#5BE39A">● Present: still running</span></div>
-    </section>
     <div class="grid" id="grid">
       <h3 class="group-h" data-cat="agents"><a href="#projects/ai">AI agents &amp; LLMs</a><span>2 projects</span></h3>
       <article class="card panel wide" data-cat="agents" id="p-gridpilot">
@@ -1196,6 +1220,12 @@ html.look-swap *{transition:none!important}
         </div>
       </article>
     </div>
+    <section class="ptl" id="ptl" aria-labelledby="ptl-h">
+      <h3 class="ptl-h" id="ptl-h">Timeline<span>Pick a bar to open that project.</span></h3>
+      <div class="ptl-box"><div class="ptl-months" id="ptl-months"></div><div class="ptl-lanes" id="ptl-lanes"></div></div>
+      <div class="ptl-key" aria-hidden="true"><span style="--c:var(--yellow)"><i></i>AI agents &amp; LLMs</span><span style="--c:var(--cyan)"><i></i>Physical AI &amp; vision</span><span style="--c:#FF8FB0"><i></i>Software engineering</span><span style="color:#5BE39A">● Present: still running</span></div>
+    </section>
+
   </div>
 </section>
 
@@ -1354,6 +1384,18 @@ html.look-swap *{transition:none!important}
         </ol>
       </aside>
     </div>
+
+    <h3 class="sd-h">The stack, layer by layer</h3>
+    <p class="st-intro">The building blocks I reach for, in the order a request meets them, and why each layer exists. <span class="st-legend"><i class="used"></i>Used in my work <i></i>Know the trade-offs</span></p>
+    <ol class="stack">
+        <li class="st-layer"><div class="st-name"><b>Traffic &amp; edge</b><span>Gets requests in fast and safely: caching near users, spreading load, auth and rate limits at the door.</span></div><ul class="st-tools"><li class="">DNS</li><li class="">CDN: CloudFront, Cloudflare, Akamai</li><li class="used">Nginx</li><li class="used">AWS ALB / ELB</li><li class="">HAProxy</li><li class="">Envoy</li><li class="used">API gateway</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Compute &amp; runtime</b><span>Where the business logic runs, packaged so it scales out and redeploys cleanly.</span></div><ul class="st-tools"><li class="used">Spring Boot</li><li class="used">FastAPI</li><li class="used">Express.js</li><li class="">.NET Core</li><li class="used">Docker</li><li class="">Kubernetes</li><li class="">AWS Lambda</li><li class="">Cloud Functions</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Primary databases</b><span>SQL when I need ACID transactions and joins; NoSQL for flexible schemas or heavy write throughput.</span></div><ul class="st-tools"><li class="used">MySQL</li><li class="used">PostgreSQL</li><li class="">CockroachDB</li><li class="used">MongoDB</li><li class="used">Cassandra</li><li class="used">DynamoDB</li><li class="used">Aerospike</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Caching &amp; coordination</b><span>Takes read load off the database and keeps shared state: sessions, rate limits, locks.</span></div><ul class="st-tools"><li class="used">Redis</li><li class="">Memcached</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Async messaging &amp; streams</b><span>Queues for background jobs and decoupling; event logs for high throughput and real-time processing.</span></div><ul class="st-tools"><li class="used">Kafka</li><li class="used">RabbitMQ</li><li class="used">Amazon SQS</li><li class="">Kinesis</li><li class="">Flink</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Storage &amp; search</b><span>Object storage for media, backups and large files; a search engine for full-text and filtered queries.</span></div><ul class="st-tools"><li class="used">Amazon S3</li><li class="">Google Cloud Storage</li><li class="">Azure Blob</li><li class="used">Elasticsearch</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Observability &amp; cloud</b><span>Metrics, logs and dashboards to see what production is doing, on the cloud it runs in.</span></div><ul class="st-tools"><li class="">Prometheus</li><li class="">Grafana</li><li class="">ELK stack</li><li class="">Loki</li><li class="">Datadog</li><li class="used">AWS</li><li class="used">Google Cloud</li><li class="">Azure</li></ul></li>
+    </ol>
 
     <h3 class="sd-h">Patterns I've shipped</h3>
     <ul class="patterns">
