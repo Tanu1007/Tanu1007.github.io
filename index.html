@@ -409,6 +409,7 @@ body.panning{overflow:hidden}
 /* ---------- skills ---------- */
 .sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px;align-items:start}
 .sk-group{margin-bottom:22px}
+.sk-note{font-size:16px;font-weight:700;color:#DEDCF0;margin:4px 0 18px;line-height:1.45}
 .sk-group h3{font:22px/1 var(--display);letter-spacing:.05em;color:var(--cyan);margin-bottom:10px}
 .sk-chips{display:flex;flex-wrap:wrap;gap:10px 10px}
 .sk-chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font:700 15px/1 var(--body);padding:8px 11px 7px;border:2.5px solid rgba(246,243,255,.65);
@@ -1339,7 +1340,7 @@ html.look-swap *{transition:none!important}
       <div class="sk-list" id="sk-list"></div>
       <div class="sk-detail panel" id="sk-detail" aria-live="polite"></div>
     </div>
-    <p class="also"><b>Also comfortable with:</b> Java, C++, C#, Go, Kotlin, Spring Boot, RabbitMQ, AWS SQS, Elasticsearch, Cassandra, GCP, Docker, TensorFlow and Keras.</p>
+    <p class="also"><b>Also comfortable with:</b> Java, C++, C#, Go, Kotlin, Spring Boot, RabbitMQ, AWS SQS, Elasticsearch, Cassandra, GCP, Docker, Jenkins and Git.</p>
 
     <h2 class="sec-title sd-title" id="system-design">System design</h2>
     <p class="caption-box">How I structure backends that stay fast and reliable under load. Hover a service to see what it owns and who it talks to, or play a request through the system.</p>
@@ -1388,13 +1389,13 @@ html.look-swap *{transition:none!important}
     <h3 class="sd-h">The stack, layer by layer</h3>
     <p class="st-intro">The building blocks I reach for, in the order a request meets them, and why each layer exists. <span class="st-legend"><i class="used"></i>Used in my work <i></i>Know the trade-offs</span></p>
     <ol class="stack">
-        <li class="st-layer"><div class="st-name"><b>Traffic &amp; edge</b><span>Gets requests in fast and safely: caching near users, spreading load, auth and rate limits at the door.</span></div><ul class="st-tools"><li class="">DNS</li><li class="">CDN: CloudFront, Cloudflare, Akamai</li><li class="used">Nginx</li><li class="used">AWS ALB / ELB</li><li class="">HAProxy</li><li class="">Envoy</li><li class="used">API gateway</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Traffic &amp; edge</b><span>Gets requests in fast and safely: caching near users, spreading load, auth and rate limits at the door.</span></div><ul class="st-tools"><li class="used">Cloudflare</li><li class="used">Akamai</li><li class="used">Nginx</li><li class="used">AWS ALB / ELB</li><li class="used">API gateway</li><li class="">DNS</li><li class="">HAProxy</li><li class="">Envoy</li></ul></li>
         <li class="st-layer"><div class="st-name"><b>Compute &amp; runtime</b><span>Where the business logic runs, packaged so it scales out and redeploys cleanly.</span></div><ul class="st-tools"><li class="used">Spring Boot</li><li class="used">FastAPI</li><li class="used">Express.js</li><li class="">.NET Core</li><li class="used">Docker</li><li class="">Kubernetes</li><li class="">AWS Lambda</li><li class="">Cloud Functions</li></ul></li>
-        <li class="st-layer"><div class="st-name"><b>Primary databases</b><span>SQL when I need ACID transactions and joins; NoSQL for flexible schemas or heavy write throughput.</span></div><ul class="st-tools"><li class="used">MySQL</li><li class="used">PostgreSQL</li><li class="">CockroachDB</li><li class="used">MongoDB</li><li class="used">Cassandra</li><li class="used">DynamoDB</li><li class="used">Aerospike</li></ul></li>
-        <li class="st-layer"><div class="st-name"><b>Caching &amp; coordination</b><span>Takes read load off the database and keeps shared state: sessions, rate limits, locks.</span></div><ul class="st-tools"><li class="used">Redis</li><li class="">Memcached</li></ul></li>
-        <li class="st-layer"><div class="st-name"><b>Async messaging &amp; streams</b><span>Queues for background jobs and decoupling; event logs for high throughput and real-time processing.</span></div><ul class="st-tools"><li class="used">Kafka</li><li class="used">RabbitMQ</li><li class="used">Amazon SQS</li><li class="">Kinesis</li><li class="">Flink</li></ul></li>
-        <li class="st-layer"><div class="st-name"><b>Storage &amp; search</b><span>Object storage for media, backups and large files; a search engine for full-text and filtered queries.</span></div><ul class="st-tools"><li class="used">Amazon S3</li><li class="">Google Cloud Storage</li><li class="">Azure Blob</li><li class="used">Elasticsearch</li></ul></li>
-        <li class="st-layer"><div class="st-name"><b>Observability &amp; cloud</b><span>Metrics, logs and dashboards to see what production is doing, on the cloud it runs in.</span></div><ul class="st-tools"><li class="">Prometheus</li><li class="">Grafana</li><li class="">ELK stack</li><li class="">Loki</li><li class="">Datadog</li><li class="used">AWS</li><li class="used">Google Cloud</li><li class="">Azure</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Primary databases</b><span>SQL when I need ACID transactions and joins; NoSQL for flexible schemas or heavy write throughput; a real-time database when every client must see the same state.</span></div><ul class="st-tools"><li class="used">MySQL</li><li class="used">PostgreSQL</li><li class="used">SQLite</li><li class="used">MongoDB</li><li class="used">Cassandra</li><li class="used">Aerospike</li><li class="used">SpacetimeDB</li><li class="">DynamoDB</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Caching &amp; coordination</b><span>Takes read load off the database and keeps shared state: sessions, rate limits, locks.</span></div><ul class="st-tools"><li class="used">Redis</li><li class="used">Aerospike</li><li class="">Memcached</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Async messaging &amp; streams</b><span>Queues for background jobs and decoupling; event logs for high throughput and real-time processing.</span></div><ul class="st-tools"><li class="used">Kafka</li><li class="used">RabbitMQ</li><li class="used">Amazon SQS</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Storage &amp; search</b><span>Object storage for media, backups and large files; a search engine for full-text and filtered queries.</span></div><ul class="st-tools"><li class="used">Amazon S3</li><li class="used">Google Cloud Storage</li><li class="used">Elasticsearch</li></ul></li>
+        <li class="st-layer"><div class="st-name"><b>Observability &amp; cloud</b><span>Metrics, centralized logs and dashboards to see what production is doing, on the cloud it runs in.</span></div><ul class="st-tools"><li class="used">Prometheus</li><li class="used">Grafana</li><li class="used">Datadog</li><li class="used">StatsD</li><li class="used">Centralized logging</li><li class="">ELK stack</li><li class="">Loki</li><li class="used">AWS</li><li class="used">Google Cloud</li><li class="">Azure</li></ul></li>
     </ol>
 
     <h3 class="sd-h">Patterns I've shipped</h3>
@@ -1608,6 +1609,9 @@ const SK=[
   ['rails','Ruby on Rails',[
    ['bookmyevent','Rails 8 app for organizers, admins and attendees, built in Scrum sprints.','Checkout, waitlists, live seat counts and QR check-in in one codebase.'],
    ['studybuddy','Rails app built around SM-2 spaced repetition.','You only study the cards due today, so review time goes where it is needed.']]],
+  ['bash','Bash & Linux',[
+   ['stigmergy','Ran the Gazebo lab, ROS 2 and the local model server on Linux (WSL), with scripted trial runs and log checks.','Trial batches run and log themselves instead of being started by hand.']],
+   'Shell scripts for builds, deploys, log digging and automating repetitive jobs, and everyday work on Linux servers.'],
   ['android','Android',[
    ['geliose','Built the app: sign-in, EV maps, Bluetooth discovery and chat.','Used by 5,000+ people.']]]]],
  ['Backend & data',[
@@ -1621,10 +1625,18 @@ const SK=[
    ['linkedin','Cache in front of MySQL and MongoDB, plus task snapshots for the AI service.','Part of the storage design that cut read latency by 60%.']]],
   ['dbs','MySQL & MongoDB',[
    ['linkedin','MySQL for transactional data, MongoDB for messages, events and rollups.','Each kind of data lives in the store that suits it; read latency fell 60% with Redis in front.']]],
+  ['sqlite','SQLite',[
+   ['stigmergy','Transactional memory store for the robot agents, with role-owned records, hashes and read/write tracing.','Memory survives a restart, and every read and write can be traced to the agent that made it.']]],
+  ['spacetime','SpacetimeDB',[
+   ['gridpilot','Streams facility state to every subscriber once a second; approvals run as reducers.','Every screen sees the same live state and the same decision log.']]],
   ['postgres','PostgreSQL',[
    ['bookmyevent','Stores events, seat holds, waitlists and check-ins.','Seats are held for 35 minutes at checkout, and duplicate QR scans are blocked.']]],
   ['aerospike','Aerospike',[
    ['airtel','Migrated the prepaid wallet off SQL.','5× faster transactions at 1000+ TPS.']]],
+  ['obs','Prometheus, Grafana & Datadog',[],
+   'Metrics, dashboards and alerts on production services: watching throughput, latency and error rates, and catching regressions after a deploy.'],
+  ['logging','StatsD & centralized logging',[],
+   'StatsD counters and timers emitted from services, and logs shipped to one central place so an incident can be traced across services.'],
   ['outbox','Outbox & idempotency',[
    ['linkedin','Transactional outbox plus idempotency keys for every published event.','Retries never lose an event or apply it twice.']]],
   ['auth','OAuth 2.0, 2FA & JWT',[
@@ -1637,7 +1649,7 @@ const SK=[
    ['bookmyevent','Pushes seat counts to every open page.','Attendees see seats sell out live instead of after a refresh.']]],
   ['aws','AWS & GitHub Actions',[
    ['linkedin','Deployed to AWS ECS and EC2 through GitHub Actions.','Deploys run from the pipeline instead of by hand.']]]]],
- ['AI & agents',[
+ ['AI, agents & LLM tooling',[
   ['agents','LLM agents & tool calling',[
    ['airtel','Productionized a Mistral-8B agent over MCP, with server-side tools for REST APIs and workflows.','Guardrails catch tool-calling failures before they reach production systems.'],
    ['gridpilot','Agents on Mana and CREAO that diagnose incidents, plan fixes and audit invoices.','Every decision cites its evidence, and it won Best Use of Mana.']]],
@@ -1645,20 +1657,33 @@ const SK=[
    ['gridpilot','A Cartesia voice agent phones the on-call engineer for sign-off.','A person approves the fix before it runs.'],
    ['autoquote','A VAPI agent calls several repair shops at once.','You get quotes from many shops without making a single call.']]],
   ['langgraph','LangGraph',[
+   ['stigmergy','Routes the camera, navigation, action and safety agents, each with its own state, in a bounded graph.','Every robot decision passes a safety check before it is dispatched.'],
    ['memory','An agent that sends each question to the right memory.','Answers like "where did I last see the mug?" cite the frames they came from.']]],
+  ['langchain','LangChain',[],
+   'Chains, prompt templates, tool wrappers and retrievers for LLM apps, and the base that LangGraph builds on.'],
+  ['mcp','MCP & tool servers',[
+   ['airtel','Exposed REST APIs and workflows to a Mistral-8B agent as MCP tools, run server-side.','The agent can act on real systems, with guardrails around each tool call.']]],
+  ['rag','RAG & memory architectures',[
+   ['memory','Episodic, semantic and graph memory behind one retrieval agent.','+30% Recall@5 over single-memory baselines, at about 22 ms per retrieval.'],
+   ['stigmergy','Persistent memory with provenance, so an agent can tell its own records from text it read in the world.','Stale or injected state is caught by checks instead of being acted on.']]],
   ['retrieval','FAISS & knowledge graphs',[
    ['memory','Vector retrieval combined with a knowledge graph and episodic memory.','+30% Recall@5 over any single representation.']]],
   ['vlm','VLMs (Qwen3-VL, Ollama)',[
    ['stigmergy','Ran VLM-controlled agents locally to attack and then defend them.','Showed a sign or QR code can hijack a robot, then cut that to 2% with ECI.']]],
   ['redteam','Red teaming',[
    ['stigmergy','Automated attacks across 60 scenarios and 3 baselines.','Attack success and propagation are measured, not guessed.']]]]],
- ['Vision & ML',[
+ ['ML & vision',[
   ['pytorch','PyTorch',[
    ['watchdog','Trained the owner-free anomaly alarm on UCF-Crime.','A second alarm that works even when no owner was seen.']]],
   ['yolo','YOLO11 & BoT-SORT',[
    ['watchdog','Detects and tracks people and portable items across frames.','Remembers who owns a bag after it is set down.']]],
   ['clip','CLIP',[
    ['watchdog','ViT-L/14 and ViT-B/16 features for the anomaly alarm.','Powers the owner-free alarm alongside the tracker.']]],
+  ['tf','TensorFlow & Keras',[],
+   'Building and training deep-learning models: CNNs, sequence models and the data preprocessing around them.'],
+  ['opencv','OpenCV & NumPy',[
+   ['stigmergy','QR scanning and frame handling for the camera server.','Showed a QR code hijacks the robot only when a scanner decodes it.']],
+   'Image processing, array maths and data preparation for ML pipelines.'],
   ['cv','Computer vision',[
    ['wipro','Real-time system that reads ECG graphs.','Deployed across 100+ ICUs.'],
    ['watchdog','Detection, tracking and ownership on CCTV footage.','Theft-risk alerts with evidence clips.']]],
@@ -1668,18 +1693,19 @@ const SKILL={};SK.forEach(([g,list])=>list.forEach(s=>SKILL[s[0]]=s));
 const TAG={Python:'python',TypeScript:'typescript','Node.js':'typescript',React:'react','Ruby on Rails 8':'rails','Ruby on Rails':'rails',FastAPI:'microservices',Kafka:'kafka',Redis:'redis',
   MySQL:'dbs',MongoDB:'dbs',PostgreSQL:'postgres',Stripe:'payments',ActionCable:'realtime','AWS ECS':'aws','GitHub Actions':'aws',PyTorch:'pytorch',YOLO11:'yolo','BoT-SORT':'yolo',
   CLIP:'clip',LangGraph:'langgraph',FAISS:'retrieval','Knowledge graphs':'retrieval','Qwen3-VL':'vlm',Ollama:'vlm','Red teaming':'redteam',VAPI:'voice','Cartesia Voice':'voice',
-  Mana:'agents','CREAO agents':'agents'};
+  Mana:'agents','CREAO agents':'agents',SQLite:'sqlite',SpacetimeDB:'spacetime'};
 $$('.tags li').forEach(li=>{const id=TAG[li.textContent.trim()];
   li.innerHTML=id?`<a href="#skills/${id}" data-label="SKILL!" title="How I used ${esc(li.textContent)}">${esc(li.textContent)}</a>`:`<span>${esc(li.textContent)}</span>`});
 $('#sk-list').innerHTML=SK.map(([g,list])=>`<div class="sk-group"><h3>${esc(g)}</h3><div class="sk-chips">${
-  list.map(([id,n,u])=>`<button type="button" class="sk-chip" data-sk="${id}" aria-pressed="false">${esc(n)}<i>${u.length}</i></button>`).join('')}</div></div>`).join('');
+  list.map(([id,n,u])=>`<button type="button" class="sk-chip" data-sk="${id}" aria-pressed="false">${esc(n)}${u.length?`<i>${u.length}</i>`:''}</button>`).join('')}</div></div>`).join('');
 let curSkill='kafka';
 function selectSkill(id,write){
   if(!SKILL[id])id='kafka';curSkill=id;const [,n,u]=SKILL[id];
   $$('.sk-chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sk===id));
   const box=$('#sk-detail');
   box.querySelectorAll(':scope>:not(.ink)').forEach(e=>e.remove());
-  box.insertAdjacentHTML('beforeend',`<h3>${esc(n)}</h3><p class="cnt">Used in ${u.length} ${u.length>1?'projects':'project'}</p>`+u.map(([p,how,gain])=>{const P=PJ[p];
+  const note=SKILL[id][3];
+  box.insertAdjacentHTML('beforeend',`<h3>${esc(n)}</h3><p class="cnt">${u.length?`Used in ${u.length} ${u.length>1?'projects':'project'}`:'Used across my work'}</p>`+(note?`<p class="sk-note">${esc(note)}</p>`:'')+u.map(([p,how,gain])=>{const P=PJ[p];
     return `<div class="use"><p class="pj"><a href="${P[1]}" data-label="SEE!">${esc(P[0])}</a>${P[2]?`<small>${P[2]}</small>`:''}</p>
     <div><h4>How I used it</h4><p>${esc(how)}</p></div><div class="gain"><h4>What it changed</h4><p>${esc(gain)}</p></div></div>`}).join(''));
   if(write)history.replaceState(null,'','#skills/'+id);
