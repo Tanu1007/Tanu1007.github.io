@@ -608,6 +608,44 @@ footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-weight:700;
   .cf{padding:26px 18px 24px}.cf-top{grid-template-columns:1fr}
   .cf-row{flex-wrap:wrap}.cf-row+.cf-row{margin-top:34px}.cf-node{width:auto;min-width:0;flex:1 1 40%;max-width:none;padding:8px 8px 7px}.cf-node b{font-size:16px}.cf-node span{font-size:11.5px}
 }
+
+/* ---------- project dates + timeline ---------- */
+.pdate{display:inline-flex;align-items:center;gap:7px;font:700 14px/1 var(--body);color:var(--cyan);margin:0 0 8px}
+.pdate::before{content:'';width:12px;height:12px;border:2px solid currentColor;border-radius:2px;box-shadow:inset 0 3px 0 currentColor}
+.pdate.now{color:#5BE39A}
+.pdate.now::before{border-radius:50%;box-shadow:none;background:currentColor;width:9px;height:9px;border:0;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(91,227,154,.6)}100%{box-shadow:0 0 0 9px rgba(91,227,154,0)}}
+.ptl{margin:-14px 0 52px}
+.ptl-h{display:flex;align-items:baseline;gap:14px;font:30px/1 var(--display);letter-spacing:.05em;color:#fff;margin-bottom:16px}
+.ptl-h span{font:700 14px/1 var(--body);color:var(--muted);letter-spacing:0}
+.ptl-box{position:relative;padding:14px 0 8px;overflow:hidden}
+.ptl-months{position:relative;display:grid;border-top:3px solid rgba(255,255,255,.55);margin-bottom:12px}
+.ptl-months span{font:16px/1 var(--display);letter-spacing:.06em;color:var(--muted);padding:8px 0 0 6px;border-left:2px solid rgba(255,255,255,.18)}
+.ptl-lanes{position:relative;display:grid;row-gap:8px;align-items:center}
+.ptl-lab{cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:baseline;gap:8px;padding:0 12px;font:17px/1 var(--display);letter-spacing:.04em;color:#fff;white-space:nowrap}
+.ptl-lab small{font:700 12px/1 var(--body);letter-spacing:0;color:var(--muted)}
+.ptl-lab:hover{color:var(--yellow)}
+.ptl-lab.dim{opacity:.28}
+html.min .ptl-lab{font:600 13.5px/1 var(--body)}
+.ptl-bar{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:8px;min-width:0;height:30px;padding:0 12px;
+  font:17px/1 var(--display);letter-spacing:.04em;color:var(--ink);background:var(--c);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:skew(-8deg);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .12s,box-shadow .12s,opacity .2s}
+.ptl-bar:hover,.ptl-bar:focus-visible{transform:skew(-8deg) translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);outline:none}
+.ptl-bar small{font:700 12px/1 var(--body);letter-spacing:0;opacity:.75}
+.ptl-bar.now{border-right:0;padding-right:26px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.ptl-bar.now::after{content:'';position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--ink)}
+.ptl-bar.dim{opacity:.28}
+.ptl-today{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #5BE39A;pointer-events:none}
+.ptl-today b{position:absolute;top:-8px;left:6px;font:700 12px/1 var(--body);color:#5BE39A;white-space:nowrap}
+.ptl-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font:700 13px/1 var(--body);color:var(--muted)}
+.ptl-key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px;border:2px solid var(--ink);background:var(--c)}
+html.min .ptl-h{font-size:24px}
+html.min .ptl-bar{transform:none;box-shadow:none;border:0;border-radius:8px;font:600 13.5px/1 var(--body);letter-spacing:0;color:#101129}
+html.min .ptl-bar:hover,html.min .ptl-bar:focus-visible{transform:translateY(-1px);box-shadow:none}
+html.min .ptl-months{border-top:1px solid rgba(255,255,255,.15)}
+html.min .ptl-months span{font:600 12.5px/1 var(--body);border-left-width:1px}
+html.min .ptl-key i{border:0;border-radius:3px}
+@media (max-width:700px){.ptl-lab{font-size:13px;padding:0 6px}.ptl-lab small{display:none}.ptl-today b{display:none}.ptl-months span{font-size:12px;padding-left:3px}.ptl-bar{font-size:13px;padding:0 7px;height:30px}.ptl-bar small{display:none}}
 /* ---------- modal (résumé) ---------- */
 .modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow:auto;background:rgba(6,6,15,.78)}
 .modal.open{display:flex}
@@ -995,6 +1033,11 @@ html.look-swap *{transition:none!important}
       <a href="#projects/dsa" data-r="dsa" data-label="GO!">DSA</a>
     </nav>
 
+    <section class="ptl" id="ptl" aria-labelledby="ptl-h">
+      <h3 class="ptl-h" id="ptl-h">Timeline<span>Pick a bar to open that project.</span></h3>
+      <div class="ptl-box"><div class="ptl-months" id="ptl-months"></div><div class="ptl-lanes" id="ptl-lanes"></div></div>
+      <div class="ptl-key" aria-hidden="true"><span style="--c:var(--yellow)"><i></i>AI agents &amp; LLMs</span><span style="--c:var(--cyan)"><i></i>Physical AI &amp; vision</span><span style="--c:#FF8FB0"><i></i>Software engineering</span><span style="color:#5BE39A">● Present: still running</span></div>
+    </section>
     <div class="grid" id="grid">
       <h3 class="group-h" data-cat="agents"><a href="#projects/ai">AI agents &amp; LLMs</a><span>2 projects</span></h3>
       <article class="card panel wide" data-cat="agents" id="p-gridpilot">
@@ -2219,7 +2262,7 @@ function cfShot(sh,name){
 function openCase(id){
   const C=CASES[id],card=document.getElementById('p-'+id);if(!C||!card)return;
   cfCur=id;
-  const name=card.querySelector('h3').textContent,sub=card.querySelector('.sub')?.textContent||'',cat=card.querySelector('.cat')?.textContent||'';
+  const name=card.querySelector('h3').textContent,sub=(card.querySelector('.sub')?.textContent||'')+(window.PDATES&&PDATES[id]?' · '+PDATES[id][2]:''),cat=card.querySelector('.cat')?.textContent||'';
   const links=card.querySelector('.links')?.cloneNode(true);
   if(links)links.querySelectorAll('a[href^="#system-design"]').forEach(a=>a.remove());
   const i=caseIds.indexOf(id),prev=caseIds[(i+caseIds.length-1)%caseIds.length],next=caseIds[(i+1)%caseIds.length];
@@ -2310,6 +2353,55 @@ caseIds.forEach(id=>{const card=document.getElementById('p-'+id);if(!card)return
 });
 {const r=parse(location.hash);if(r.page==='projects'&&r.item&&CASES[r.item])openCase(r.item)}
 
+
+/* ---------- project dates and the timeline ---------- */
+/* start and end are year-month; end 'now' means the project is still running */
+var PDATES={linkedin:['2026-05','2026-05','May 2026'],memory:['2026-06','2026-06','Jun 2026'],autoquote:['2026-09','2026-09','Sep 2026'],
+  studybuddy:['2026-09','2026-09','Sep 2026'],stigmergy:['2026-09','now','Sep 2026 – Present'],watchdog:['2026-09','2026-12','Fall 2026'],
+  gridpilot:['2026-10','2026-10','Oct 2026'],bookmyevent:['2026-10','2026-12','Oct – Dec 2026'],dsa:[null,'now','Ongoing · Present']};
+const TL0='2026-05',TL1='2026-12';
+const ym=x=>{const[y,m]=x.split('-').map(Number);return y*12+m-1};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+Object.entries(PDATES).forEach(([id,[a,b,label]])=>{const card=document.getElementById('p-'+id);if(!card)return;
+  const h=card.querySelector('h3');const d=document.createElement('p');d.className='pdate'+(b==='now'?' now':'');
+  d.innerHTML=b==='now'?`${esc(label.replace(' – Present','').replace(' · Present',''))} <b>– Present</b>`:esc(label);
+  if(b==='now'&&!a)d.innerHTML='<b>Present</b> · ongoing practice';
+  h.parentElement.insertBefore(d,h)});
+/* newest first: cards within each category, and categories by their newest project (problem-solving practice stays last) */
+(function sortByDate(){
+  const grid=$('#grid'),key=id=>{const d=PDATES[id];if(!d)return[0,0];return[d[1]==='now'?9e9:ym(d[1]),d[0]?ym(d[0]):0]};
+  const cmp=(a,b)=>{const A=key(a.id.slice(2)),B=key(b.id.slice(2));return B[0]-A[0]||B[1]-A[1]};
+  const gs=[...grid.querySelectorAll('.group-h')].map(h=>({h,cards:[...grid.querySelectorAll(`.card[data-cat="${h.dataset.cat}"]`)].sort(cmp)}));
+  gs.sort((a,b)=>(a.h.dataset.cat==='dsa')-(b.h.dataset.cat==='dsa')||cmp(a.cards[0],b.cards[0]));
+  gs.forEach(g=>{grid.append(g.h);g.cards.forEach(c=>grid.append(c))});
+  const order=[...grid.querySelectorAll('.card')].map(c=>c.id.slice(2));caseIds.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+})();
+(function buildTimeline(){
+  const n=ym(TL1)-ym(TL0)+1,months=$('#ptl-months'),lanesEl=$('#ptl-lanes');
+  months.style.gridTemplateColumns=lanesEl.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+  for(let i=0;i<n;i++){const v=ym(TL0)+i;months.insertAdjacentHTML('beforeend',`<span>${MON[v%12]}${v%12===0||i===0?' '+Math.floor(v/12):''}</span>`)}
+  const items=Object.entries(PDATES).filter(([,[a]])=>a).map(([id,[a,b,label]])=>({id,s:ym(a)-ym(TL0),e:(b==='now'?ym(TL1):ym(b))-ym(TL0),now:b==='now',label}))
+    .sort((x,y)=>(y.now-x.now)||y.e-x.e||y.s-x.s);
+  items.forEach((it,i)=>it.lane=i);
+  const COL={agents:'var(--yellow)',physical:'var(--cyan)',se:'#FF8FB0'};
+  items.forEach(it=>{const card=document.getElementById('p-'+it.id),name=card.querySelector('h3').textContent.replace('Hybrid episodic-semantic memory for embodied agents','Embodied memory');
+    const b=document.createElement('button');b.type='button';b.className='ptl-bar'+(it.now?' now':'');b.dataset.id=it.id;b.dataset.cat=card.dataset.cat;
+    const short=it.e-it.s<2,txt=`${esc(name)}<small>${esc(it.label)}</small>`;
+    b.style.cssText=`grid-column:${it.s+1}/${it.e+2};grid-row:${it.lane+1};--c:${COL[card.dataset.cat]}`;
+    b.innerHTML=short?'':txt;b.title=`${name}: ${it.label}`;
+    if(short){const lab=document.createElement('span');lab.className='ptl-lab';lab.innerHTML=txt;lab.dataset.cat=card.dataset.cat;lab.dataset.id=it.id;
+      const after=it.e+2<=n;lab.style.cssText=after?`grid-column:${it.e+2}/-1;grid-row:${it.lane+1}`:`grid-column:1/${it.s+1};grid-row:${it.lane+1};justify-self:end`;
+      lab.addEventListener('click',()=>{location.hash=caseHash(it.id)});lanesEl.append(lab)}
+    b.setAttribute('aria-label',`${name}, ${it.label}. Open the case file.`);
+    b.addEventListener('click',()=>{location.hash=caseHash(it.id)});lanesEl.append(b)});
+  /* a dashed line for today */
+  const now=new Date(),cur=now.getFullYear()*12+now.getMonth(),frac=(cur-ym(TL0)+(now.getDate()-1)/31)/n;
+  if(frac>=0&&frac<=1)$('.ptl-box').insertAdjacentHTML('beforeend',`<div class="ptl-today" style="left:${(frac*100).toFixed(2)}%"><b>Today</b></div>`);
+})();
+const _setProj=setProj;
+setProj=function(sub){_setProj(sub);const cat=PROJ[sub][1];$('#ptl').hidden=cat==='dsa';
+  $$('.ptl-bar,.ptl-lab').forEach(b=>b.classList.toggle('dim',!!cat&&b.dataset.cat!==cat))};
+{const r=parse(location.hash);if(r.page==='projects')setProj(r.sub)}
 /* ---------- comic cursor, trail and click bursts (mouse only) ---------- */
 /* switch between the comic look and the minimal one, instantly */
 const lookT=$('#look-toggle'),root=document.documentElement;
