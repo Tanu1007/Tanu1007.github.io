@@ -641,9 +641,10 @@ footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-weight:700;
 html.min .ptl-lab{font:600 13.5px/1 var(--body)}
 .ptl-bar{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:8px;min-width:0;height:30px;padding:0 12px;
   font:17px/1 var(--display);letter-spacing:.04em;color:var(--ink);background:var(--c);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:skew(-8deg);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .12s,box-shadow .12s,opacity .2s}
+  white-space:nowrap;overflow:hidden;transition:transform .12s,box-shadow .12s,opacity .2s}
 .ptl-bar:hover,.ptl-bar:focus-visible{transform:skew(-8deg) translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);outline:none}
-.ptl-bar small{font:700 12px/1 var(--body);letter-spacing:0;opacity:.75}
+.ptl-bar>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ptl-bar small{flex:0 30 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font:700 12px/1 var(--body);letter-spacing:0;opacity:.75}
 .ptl-bar.now{border-right:0;padding-right:26px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
 .ptl-bar.now::after{content:'';position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--ink)}
 .ptl-bar.dim{opacity:.28}
@@ -687,6 +688,18 @@ html.min .st-tools li{border:1px solid rgba(255,255,255,.18);border-radius:999px
 html.min .st-tools li.used{background:rgba(255,216,77,.14);color:var(--yellow);border-color:transparent;box-shadow:none}
 html.min .st-legend i{border-radius:4px;border-width:1px}
 html.min .st-legend i.used{background:rgba(255,216,77,.4);border:0}
+
+.ptl-list{display:none;list-style:none;flex-direction:column;gap:8px}
+.ptl-list a{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.2);background:rgba(23,25,54,.85)}
+.ptl-list i{flex:none;width:12px;height:12px;background:var(--c);border:2px solid var(--ink)}
+.ptl-list b{font:17px/1.1 var(--display);letter-spacing:.04em;min-width:0}
+.ptl-list small{margin-left:auto;flex:none;font:700 12.5px/1 var(--body);color:var(--muted)}
+.ptl-list small.now{color:#5BE39A}
+.ptl-list li.dim{opacity:.35}
+html.min .ptl-list a{border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#171936}
+html.min .ptl-list i{border:0;border-radius:3px}
+html.min .ptl-list b{font:600 14.5px/1.2 var(--body)}
+@media (max-width:700px){.ptl-box{display:none}.ptl-list{display:flex}.ptl-h span{display:none}}
 /* ---------- modal (résumé) ---------- */
 .modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow:auto;background:rgba(6,6,15,.78)}
 .modal.open{display:flex}
@@ -1144,7 +1157,7 @@ html.look-swap *{transition:none!important}
 
       <h3 class="group-h" data-cat="se"><a href="#projects/software">Software engineering</a><span>3 projects</span></h3>
       <article class="card panel wide" data-cat="se" id="p-linkedin">
-        <div class="cat">Software engineering · course project</div>
+        <div class="cat">Software engineering</div>
         <h3>LinkedIn clone</h3>
         <p class="sub">Distributed social platform</p>
         <p class="desc">8 FastAPI microservices with Kafka-based async event processing, load-tested at 500 events/sec. Polyglot persistence across MySQL, MongoDB and Redis cut read latency by 60%. A transactional outbox and idempotency keys make event publishing reliable. Deployed on AWS ECS/EC2 through GitHub Actions, with RS256 JWT auth. The architecture is on the <a href="#system-design">Skills page</a>.</p>
@@ -1235,6 +1248,7 @@ html.look-swap *{transition:none!important}
     <section class="ptl" id="ptl" aria-labelledby="ptl-h">
       <h3 class="ptl-h" id="ptl-h">Timeline<span>Pick a bar to open that project.</span></h3>
       <div class="ptl-box"><div class="ptl-months" id="ptl-months"></div><div class="ptl-lanes" id="ptl-lanes"></div></div>
+      <ol class="ptl-list" id="ptl-list"></ol>
       <div class="ptl-key" aria-hidden="true"><span style="--c:var(--yellow)"><i></i>AI agents &amp; LLMs</span><span style="--c:var(--cyan)"><i></i>Physical AI &amp; vision</span><span style="--c:#FF8FB0"><i></i>Software engineering</span><span style="color:#5BE39A">● Present: still running</span></div>
     </section>
 
@@ -2013,7 +2027,7 @@ const SYS=[
   edges:[['vid','det'],['vid','clip'],['det','lstm'],['det','tcn'],['clip','tcn'],['lstm','fsm'],['tcn','pol'],['fsm','ev'],['ev','pol']],
   route:['vid','det','lstm','fsm','ev'],at:[0,1,2,3,4],
   steps:['A CCTV frame comes in','YOLO11m and BoT-SORT track people and items','The pairwise ST-LSTM works out who owns each item','The state machine fires when a non-owner takes it','A clip from 2 s before to 1 s after is saved for review']},
- {id:'linkedin',tab:'Distributed backend',small:'LinkedIn clone',cap:'LinkedIn-style platform · distributed systems course project',
+ {id:'linkedin',tab:'Distributed backend',small:'LinkedIn clone',cap:'LinkedIn-style distributed social platform',
   title:'8 microservices, one event backbone',desc:'Writes go through Kafka, reads come from query APIs and Redis. Services share no databases at runtime and validate auth tokens locally. Load-tested at 500 events/sec; read latency down 60%.',
   rows:[[['ui','React client','web app','edge','One front end over all eight services.'],['alb','ALB / Nginx','ingress, routing','edge','Routes each request to the service that owns it.']],
         [['auth','auth','','svc','Identity and sessions. Issues RS256 JWTs that other services verify offline with the public key, so auth is never on the hot path.'],
@@ -2238,7 +2252,9 @@ const webCity=(()=>{
   box.addEventListener('pointerleave',()=>{ptr=null});
   const release=e=>{if(!drag)return;drag.li.classList.remove('grabbing');if(drag.moved){suppress=true;box.classList.add('played')}drag=null};
   box.addEventListener('pointerup',release);box.addEventListener('pointercancel',release);
-  box.addEventListener('click',e=>{if(suppress){e.preventDefault();e.stopPropagation();suppress=false}},true);
+  box.addEventListener('click',e=>{if(suppress){e.preventDefault();e.stopPropagation();suppress=false;return}
+    /* pointer capture sends the click to the bubble itself, so hand it to the link or button inside */
+    const li=e.target.closest('.contact-list li');if(li&&!e.target.closest('a,button')){const c=li.querySelector('a,button');if(c)c.click()}},true);
   box.querySelectorAll('a').forEach(a=>a.draggable=false);
   new ResizeObserver(()=>{if(running||document.body.dataset.page==='contact'){const was=running;stop();if(was||document.body.dataset.page==='contact')start()}}).observe(box);
   return{start,stop};
@@ -2500,7 +2516,7 @@ Object.entries(PDATES).forEach(([id,[a,b,label]])=>{const card=document.getEleme
   const COL={agents:'var(--yellow)',physical:'var(--cyan)',se:'#FF8FB0'};
   items.forEach(it=>{const card=document.getElementById('p-'+it.id),name=card.querySelector('h3').textContent.replace('Hybrid episodic-semantic memory for embodied agents','Embodied memory');
     const b=document.createElement('button');b.type='button';b.className='ptl-bar'+(it.now?' now':'');b.dataset.id=it.id;b.dataset.cat=card.dataset.cat;
-    const short=it.e-it.s<2,txt=`${esc(name)}<small>${esc(it.label)}</small>`;
+    const short=false,txt=`<span>${esc(name)}</span><small>${esc(it.label)}</small>`;
     b.style.cssText=`grid-column:${it.s+1}/${it.e+2};grid-row:${it.lane+1};--c:${COL[card.dataset.cat]}`;
     b.innerHTML=short?'':txt;b.title=`${name}: ${it.label}`;
     if(short){const lab=document.createElement('span');lab.className='ptl-lab';lab.innerHTML=txt;lab.dataset.cat=card.dataset.cat;lab.dataset.id=it.id;
@@ -2508,13 +2524,19 @@ Object.entries(PDATES).forEach(([id,[a,b,label]])=>{const card=document.getEleme
       lab.addEventListener('click',()=>{location.hash=caseHash(it.id)});lanesEl.append(lab)}
     b.setAttribute('aria-label',`${name}, ${it.label}. Open the case file.`);
     b.addEventListener('click',()=>{location.hash=caseHash(it.id)});lanesEl.append(b)});
+  $('#ptl-list').innerHTML=items.map(it=>{const card=document.getElementById('p-'+it.id);return `<li style="--c:${COL[card.dataset.cat]}" data-cat="${card.dataset.cat}"><a href="${caseHash(it.id)}"><i></i><b>${esc(card.querySelector('h3').textContent.replace('Hybrid episodic-semantic memory for embodied agents','Embodied memory'))}</b><small class="${it.now?'now':''}">${esc(it.label)}</small></a></li>`}).join('');
+  /* keep every label inside its bar: drop the date first, then shrink the name */
+  const fit=()=>$$('.ptl-bar').forEach(b=>{const sp=b.querySelector('span'),sm=b.querySelector('small');b.style.fontSize='';sm.hidden=false;b.style.paddingInline='';
+    if(!b.offsetWidth)return;if(sm.scrollWidth>sm.clientWidth+1)sm.hidden=true;
+    if(sp.scrollWidth>sp.clientWidth+1){b.style.paddingInline='8px';let f=parseFloat(getComputedStyle(b).fontSize);while(sp.scrollWidth>sp.clientWidth+1&&f>10){f-=.5;b.style.fontSize=f+'px'}}});
+  new ResizeObserver(fit).observe(lanesEl);document.fonts.ready.then(fit);
   /* a dashed line for today */
   const now=new Date(),cur=now.getFullYear()*12+now.getMonth(),frac=(cur-ym(TL0)+(now.getDate()-1)/31)/n;
   if(frac>=0&&frac<=1)$('.ptl-box').insertAdjacentHTML('beforeend',`<div class="ptl-today" style="left:${(frac*100).toFixed(2)}%"><b>Today</b></div>`);
 })();
 const _setProj=setProj;
 setProj=function(sub){_setProj(sub);const cat=PROJ[sub][1];$('#ptl').hidden=cat==='dsa';
-  $$('.ptl-bar,.ptl-lab').forEach(b=>b.classList.toggle('dim',!!cat&&b.dataset.cat!==cat))};
+  $$('.ptl-bar,.ptl-lab,.ptl-list li').forEach(b=>b.classList.toggle('dim',!!cat&&b.dataset.cat!==cat))};
 {const r=parse(location.hash);if(r.page==='projects')setProj(r.sub)}
 /* ---------- comic cursor, trail and click bursts (mouse only) ---------- */
 /* switch between the comic look and the minimal one, instantly */
