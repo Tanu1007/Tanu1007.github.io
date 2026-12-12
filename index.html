@@ -625,6 +625,9 @@ footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-weight:700;
 .pdate{display:inline-flex;align-items:center;gap:7px;font:700 14px/1 var(--body);color:var(--cyan);margin:0 0 8px}
 .pdate::before{content:'';width:12px;height:12px;border:2px solid currentColor;border-radius:2px;box-shadow:inset 0 3px 0 currentColor}
 .pdate.now{color:#5BE39A}
+.card>.pdate{position:absolute;top:20px;right:26px;margin:0;z-index:2;white-space:nowrap}
+.card:has(>.sticker)>.pdate{right:210px}
+@media (max-width:640px){.card>.pdate,.card:has(>.sticker)>.pdate{position:static;display:flex;justify-content:flex-end;margin:-4px 0 10px}}
 .pdate.now::before{border-radius:50%;box-shadow:none;background:currentColor;width:9px;height:9px;border:0;animation:livepulse 1.6s ease-out infinite}
 @keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(91,227,154,.6)}100%{box-shadow:0 0 0 9px rgba(91,227,154,0)}}
 .ptl{margin:80px 0 0;padding-top:30px;border-top:3px solid rgba(255,255,255,.12)}
@@ -848,8 +851,18 @@ html.min .card h3{font-size:32px;color:#fff}
 html.min .card .desc{color:#CFCEE6}
 html.min .card .result{color:#fff;font-weight:600}
 html.min .card .result::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--yellow);margin:0 9px 2px 0}
-html.min .sticker{position:static;display:block;width:auto;height:auto;padding:0;margin:0 0 10px;transform:none;filter:none;font:600 13px/1 var(--body);color:#FFD84D}
-html.min .sticker::before{display:none}
+html.min .card>.pdate{top:30px;right:30px}
+html.min .card:has(>.sticker)>.pdate{right:30px}
+html.min .sticker{position:absolute;top:auto;bottom:30px;right:44px;width:200px;height:auto;display:block;padding:30px 18px 20px;margin:0;z-index:3;
+  font:700 20px/1.2 'Comic Neue',var(--body);letter-spacing:0;text-align:center;color:#3A2410;text-shadow:none;filter:none;
+  background:linear-gradient(170deg,#FFE9A3,#FFD36B 70%,#F5BE4F);border-radius:2px 2px 18px 2px;transform:rotate(3.5deg);
+  box-shadow:0 22px 30px -14px rgba(0,0,0,.75),inset 0 -14px 20px -16px rgba(120,60,0,.55)}
+html.min .sticker::before{content:'';position:absolute;inset:auto;top:-10px;left:50%;width:44px;height:20px;transform:translateX(-50%);z-index:1;clip-path:none;
+  background:linear-gradient(180deg,#F4F6FC,#A9AFC6);border-radius:5px 5px 3px 3px;box-shadow:0 3px 5px rgba(0,0,0,.45)}
+html.min .sticker::after{content:'';position:absolute;top:-25px;left:50%;width:26px;height:18px;transform:translateX(-50%);
+  border:3px solid #D5D9E6;border-bottom:0;border-radius:14px 14px 0 0}
+@media (max-width:900px){html.min .sticker{position:relative;top:auto;bottom:auto;right:auto;display:inline-block;margin:18px 0 18px 4px;transform:rotate(-2deg)}}
+
 html.min .vbox{filter:none}
 html.min .vthumb,html.min .vplayer{clip-path:none;border-radius:12px}
 html.min .vthumb::after{display:none}
@@ -2573,7 +2586,7 @@ Object.entries(PDATES).forEach(([id,[a,b,label]])=>{const card=document.getEleme
   const h=card.querySelector('h3');const d=document.createElement('p');d.className='pdate'+(b==='now'?' now':'');
   d.innerHTML=b==='now'?`${esc(label.replace(' – Present','').replace(' · Present',''))} <b>– Present</b>`:esc(label);
   if(b==='now'&&!a)d.innerHTML='<b>Present</b> · ongoing practice';
-  h.parentElement.insertBefore(d,h)});
+  const c=card.querySelector('.cat');c?c.after(d):card.prepend(d)});
 /* newest first: cards within each category, and categories by their newest project (problem-solving practice stays last) */
 (function sortByDate(){
   const grid=$('#grid'),key=id=>{const d=PDATES[id];if(!d)return[0,0];return[d[1]==='now'?9e9:ym(d[1]),d[0]?ym(d[0]):0]};
