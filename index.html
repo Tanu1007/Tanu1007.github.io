@@ -9,7 +9,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>try{const q=new URLSearchParams(location.search).get('look');if(q)localStorage.setItem('look',q);if(localStorage.getItem('look')==='min')document.documentElement.classList.add('min')}catch(e){}</script>
+<script>(function(){let l=null;try{const q=new URLSearchParams(location.search).get('look');if(q)localStorage.setItem('look',q==='comic'?'comic':'cosmic');l=localStorage.getItem('look')}catch(e){}if(l!=='comic')document.documentElement.classList.add('min')})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -36,8 +36,7 @@ body[data-page="home"] .bg-home,body[data-page="projects"] .bg-projects,body[dat
 body[data-page="education"] .bg-education,body[data-page="skills"] .bg-skills,body[data-page="hobbies"] .bg-hobbies,
 body[data-page="contact"] .bg-contact{opacity:1}
 /* home: halftone dots, pink and blue glow */
-.bg-home{background:radial-gradient(circle,rgba(255,255,255,.05) 1.2px,transparent 1.7px) 0 0/14px 14px,
-  radial-gradient(1100px 700px at 88% -10%,rgba(242,85,122,.22),transparent 60%),
+.bg-home{background:radial-gradient(1100px 700px at 88% -10%,rgba(242,85,122,.22),transparent 60%),
   radial-gradient(900px 700px at -10% 110%,rgba(92,141,255,.22),transparent 60%),#17183B}
 /* projects: blueprint grid */
 .bg-projects{background:linear-gradient(rgba(93,217,234,.07) 1px,transparent 1px) 0 0/28px 28px,
@@ -53,7 +52,7 @@ body[data-page="contact"] .bg-contact{opacity:1}
   linear-gradient(rgba(140,170,255,.09) 1px,transparent 1px) 0 0/100% 34px,
   radial-gradient(900px 700px at 90% 10%,rgba(93,217,234,.16),transparent 60%),#18203F}
 /* skills: big halftone fading in from the right */
-.bg-skills{background:radial-gradient(circle,rgba(93,217,234,.16) 2.6px,transparent 3.2px) 0 0/22px 22px;
+.bg-skills{background:none;
   -webkit-mask:linear-gradient(100deg,transparent 25%,#000 95%);mask:linear-gradient(100deg,transparent 25%,#000 95%)}
 .bgfx .bg-skills-base{opacity:0;background:radial-gradient(1000px 700px at 100% 50%,rgba(93,217,234,.2),transparent 60%),#11192F}
 body[data-page="skills"] .bg-skills-base{opacity:1}
@@ -129,7 +128,7 @@ body.panning{overflow:hidden}
   filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(8px 8px 0 var(--sh,var(--red)))}
 .ink>i{position:absolute;inset:0;clip-path:var(--shape,var(--s1));
   background:radial-gradient(circle at 80% 0%,rgba(255,255,255,.08),transparent 50%),
-    radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/9px 9px,linear-gradient(165deg,var(--panel),var(--panel2))}
+    linear-gradient(165deg,var(--panel),var(--panel2))}
 
 /* ---------- hero: developer by day, gamer by night ---------- */
 .hero{padding:40px 0 70px;min-height:calc(100vh - 64px)}
@@ -185,8 +184,8 @@ body.panning{overflow:hidden}
 .side.day{--shape:polygon(0 0,100% 0,90% 100%,0 98%);--sh:var(--red);padding-right:12%;color:var(--ink)}
 .side.night{--shape:polygon(10% 0,100% 2%,100% 100%,0 100%);--sh:var(--cyan);margin-left:-44px;padding-left:13%}
 .hero[data-mode="day"] .side.night,.hero[data-mode="night"] .side.day{opacity:.72}
-.day .ink>i{background:radial-gradient(circle,rgba(242,85,122,.2) 1.3px,transparent 1.8px) 0 0/10px 10px,radial-gradient(circle at 12% 8%,#FFFDF0,transparent 55%),linear-gradient(160deg,#FFF3C9,#FFD66E)}
-.night .ink>i{background:radial-gradient(circle,rgba(93,217,234,.16) 1.2px,transparent 1.7px) 0 0/10px 10px,radial-gradient(circle at 85% 10%,rgba(159,123,255,.5),transparent 55%),linear-gradient(160deg,#261752,#0A0920)}
+.day .ink>i{background:radial-gradient(circle at 12% 8%,#FFFDF0,transparent 55%),linear-gradient(160deg,#FFF3C9,#FFD66E)}
+.night .ink>i{background:radial-gradient(circle at 85% 10%,rgba(159,123,255,.5),transparent 55%),linear-gradient(160deg,#261752,#0A0920)}
 .when-cap{align-self:flex-start;font:21px/1 var(--display);letter-spacing:.05em;padding:7px 11px 5px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);margin-bottom:14px}
 .day .when-cap{background:#fff;color:var(--ink)}
 .night .when-cap{background:var(--violet);color:#fff;text-shadow:1px 1px 0 var(--ink)}
@@ -246,7 +245,7 @@ body.panning{overflow:hidden}
 .frame::before{content:'';position:absolute;top:-14px;left:50%;z-index:2;width:84px;height:24px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,216,77,.85);border:1.5px solid rgba(0,0,0,.25)}
 .frame img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
 .ph{position:absolute;inset:12px;display:grid;place-items:center;text-align:center;padding:16px;border:2.5px dashed #9B98B8;color:#5A5878;font:22px/1.1 var(--display);letter-spacing:.04em;
-  background:radial-gradient(circle,rgba(242,85,122,.16) 1.2px,transparent 1.7px) 0 0/9px 9px}
+  background:none}
 .art figcaption{margin-top:14px;text-align:center;font-weight:700;color:var(--muted);font-size:15px}
 .art figcaption b{display:block;font:22px/1 var(--display);letter-spacing:.04em;color:#fff}
 
@@ -290,12 +289,12 @@ body.panning{overflow:hidden}
   clip-path:polygon(50% 0,59% 20%,80% 6%,76% 30%,100% 30%,84% 48%,100% 66%,76% 68%,80% 94%,59% 79%,50% 100%,41% 79%,20% 94%,24% 68%,0 66%,16% 48%,0 30%,24% 30%,20% 6%,41% 20%)}
 /* video */
 .vbox{position:relative;filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(6px 6px 0 var(--cyan));margin-bottom:16px}
-.vthumb,.vplayer{position:relative;display:block;width:100%;aspect-ratio:16/9;clip-path:var(--s3);background:radial-gradient(circle,rgba(255,255,255,.12) 1px,transparent 1.6px) 0 0/8px 8px,linear-gradient(135deg,#3B2A7A,#13142F)}
+.vthumb,.vplayer{position:relative;display:block;width:100%;aspect-ratio:16/9;clip-path:var(--s3);background:linear-gradient(135deg,#3B2A7A,#13142F)}
 .vthumb{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:16/9;clip-path:var(--s3);cursor:pointer;overflow:hidden;
-  background:radial-gradient(circle,rgba(255,255,255,.12) 1px,transparent 1.6px) 0 0/8px 8px,linear-gradient(135deg,#3B2A7A,#13142F)}
+  background:linear-gradient(135deg,#3B2A7A,#13142F)}
 .vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .vthumb:hover img{transform:scale(1.04)}
-.vthumb::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.35) 1.2px,transparent 1.6px) 0 0/6px 6px}
+.vthumb::after{content:'';position:absolute;inset:0;background:none}
 .play{position:absolute;left:50%;top:50%;z-index:2;width:92px;height:80px;transform:translate(-50%,-50%) rotate(-6deg);display:grid;place-items:center;transition:transform .15s;filter:drop-shadow(3px 3px 0 var(--ink))}
 .play::before{content:'';position:absolute;inset:0;background:var(--yellow);clip-path:polygon(50% 0,61% 18%,84% 8%,80% 32%,100% 42%,82% 56%,94% 80%,68% 78%,58% 100%,45% 82%,22% 96%,22% 72%,0 62%,18% 46%,4% 24%,28% 24%,32% 2%)}
 .play::after{content:'';position:relative;margin-left:6px;border:14px solid transparent;border-left:22px solid var(--ink);border-right:0}
@@ -313,7 +312,7 @@ body.panning{overflow:hidden}
 .sync i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--easy);margin-right:7px;box-shadow:0 0 0 3px rgba(59,167,118,.25)}
 .dsa-grid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:26px;margin:20px 0 10px;align-items:center}
 .gauge-card{display:flex;align-items:center;gap:16px}
-.gauge{position:relative;width:124px;height:124px;flex:none;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1.5px) 0 0/7px 7px}
+.gauge{position:relative;width:124px;height:124px;flex:none;border-radius:50%;background:none}
 .gauge svg{width:100%;height:100%}
 .gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .gauge .num b{font:40px/1 var(--display);letter-spacing:.02em;color:#fff;text-shadow:2px 2px 0 var(--ink)}
@@ -509,7 +508,7 @@ html.min .sd-node.ai::after{transform:none;border:0;border-radius:4px}
   padding:8px 12px 6px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--red);transform:rotate(-3deg);transition:opacity .4s}
 .webcity.physics .city-hint{display:block}.webcity.played .city-hint{opacity:0}
 .compose{display:grid;gap:16px;--sh:var(--red)}
-.compose .ink>i{background:radial-gradient(circle,rgba(242,85,122,.16) 1.3px,transparent 1.8px) 0 0/10px 10px,linear-gradient(160deg,#FFF8DD,#FFE39A)}
+.compose .ink>i{background:linear-gradient(160deg,#FFF8DD,#FFE39A)}
 .compose,.compose .field span,.compose legend{color:var(--ink)}
 .compose h3{font:34px/1 var(--display);letter-spacing:.03em;color:var(--ink)}
 .topics{border:0;display:flex;flex-wrap:wrap;gap:10px}
@@ -569,7 +568,7 @@ footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-weight:700;
 .case-open:hover,.card.has-case:hover .case-open{transform:skew(-8deg) translate(-2px,-2px);box-shadow:6px 6px 0 var(--violet)}
 .case-open:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
 .cf-wrap{width:min(1120px,100%)}
-.cf{position:relative;background:radial-gradient(circle,rgba(93,217,234,.09) 1.2px,transparent 1.7px) 0 0/12px 12px,linear-gradient(165deg,#2A2C6B,#15163A);
+.cf{position:relative;background:linear-gradient(165deg,#2A2C6B,#15163A);
   color:#EDEBFA;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--red);padding:38px 40px 34px;transform-origin:50% 0}
 .cf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:26px}
 .cf-head .cat{margin:0 0 14px}
@@ -898,6 +897,68 @@ html.min .day .btn{background:#101129;color:#fff}
 html.min .night .btn{background:var(--violet);color:#fff}
 html.min .hero[data-mode="day"] .side.night,html.min .hero[data-mode="night"] .side.day{opacity:.85}
 html.min .compose .ink>i{background:#ECEAF6!important;border-color:transparent}
+
+/* ================= cosmic look (html.min): the default =================
+   Deep space, and every page has its own nebula: home glows orange to pink, projects blue,
+   experience amber, education green, skills violet, hobbies pink, contact periwinkle.
+   Accents, buttons, titles and card edges all take the page's two colours. */
+html.min{--a1:#FF8A5B;--a2:#FF5FA2;--a1rgb:255,138,91;--a2rgb:255,95,162;--page:#0B0C20;--panel:rgba(20,21,48,.78)}
+html.min body[data-page="home"],html.min section[data-page="home"]{--a1:#FF8A5B;--a2:#FF5FA2;--a1rgb:255,138,91;--a2rgb:255,95,162;--yellow:#FF8A5B;--cyan:#FF5FA2}
+html.min body[data-page="projects"],html.min section[data-page="projects"]{--a1:#5B8CFF;--a2:#38D9F5;--a1rgb:91,140,255;--a2rgb:56,217,245;--yellow:#5B8CFF;--cyan:#38D9F5}
+html.min body[data-page="experience"],html.min section[data-page="experience"]{--a1:#FFB547;--a2:#FF6B6B;--a1rgb:255,181,71;--a2rgb:255,107,107;--yellow:#FFB547;--cyan:#FF6B6B}
+html.min body[data-page="education"],html.min section[data-page="education"]{--a1:#3EE0A1;--a2:#2CCCE4;--a1rgb:62,224,161;--a2rgb:44,204,228;--yellow:#3EE0A1;--cyan:#2CCCE4}
+html.min body[data-page="skills"],html.min section[data-page="skills"]{--a1:#B08BFF;--a2:#FF6FC8;--a1rgb:176,139,255;--a2rgb:255,111,200;--yellow:#B08BFF;--cyan:#FF6FC8}
+html.min body[data-page="hobbies"],html.min section[data-page="hobbies"]{--a1:#FF6FC8;--a2:#FF9F5B;--a1rgb:255,111,200;--a2rgb:255,159,91;--yellow:#FF6FC8;--cyan:#FF9F5B}
+html.min body[data-page="contact"],html.min section[data-page="contact"]{--a1:#6FA8FF;--a2:#C084FC;--a1rgb:111,168,255;--a2rgb:192,132,252;--yellow:#6FA8FF;--cyan:#C084FC}
+html.min body{background:#0B0C20}
+html.min .bgfx .bg-home{background:radial-gradient(1100px 760px at 85% -10%,rgba(255,138,91,.38),transparent 62%),radial-gradient(1000px 760px at -10% 110%,rgba(255,95,162,.3),transparent 62%),linear-gradient(180deg,#0D0E24,#090A1B)!important}
+html.min .bgfx .bg-projects{background:radial-gradient(1100px 760px at 100% 0%,rgba(91,140,255,.38),transparent 62%),radial-gradient(1000px 760px at 0% 100%,rgba(56,217,245,.3),transparent 62%),linear-gradient(180deg,#0D0E24,#090A1B)!important}
+html.min .bgfx .bg-experience{background:radial-gradient(1100px 760px at 0% 0%,rgba(255,181,71,.38),transparent 62%),radial-gradient(1000px 760px at 100% 100%,rgba(255,107,107,.3),transparent 62%),linear-gradient(180deg,#0D0E24,#090A1B)!important}
+html.min .bgfx .bg-education{background:radial-gradient(1100px 760px at 100% 20%,rgba(62,224,161,.38),transparent 62%),radial-gradient(1000px 760px at 0% 100%,rgba(44,204,228,.3),transparent 62%),linear-gradient(180deg,#0D0E24,#090A1B)!important}
+html.min .bgfx .bg-skills{background:radial-gradient(1100px 760px at 90% 50%,rgba(176,139,255,.38),transparent 62%),radial-gradient(1000px 760px at 0% 0%,rgba(255,111,200,.3),transparent 62%),linear-gradient(180deg,#0D0E24,#090A1B)!important}
+html.min .bgfx .bg-hobbies{background:radial-gradient(1100px 760px at 10% 0%,rgba(255,111,200,.38),transparent 62%),radial-gradient(1000px 760px at 100% 100%,rgba(255,159,91,.3),transparent 62%),linear-gradient(180deg,#0D0E24,#090A1B)!important}
+html.min .bgfx .bg-contact{background:radial-gradient(1100px 760px at 50% -10%,rgba(111,168,255,.38),transparent 62%),radial-gradient(1000px 760px at 0% 100%,rgba(192,132,252,.3),transparent 62%),linear-gradient(180deg,#0D0E24,#090A1B)!important}
+html.min .bgfx .bg-skills-base{background:none!important}
+html.min .bgfx .bg-contact{background:radial-gradient(460px 460px at var(--mx,70%) var(--my,30%),rgba(192,132,252,.18),transparent 70%),radial-gradient(1100px 760px at 50% -10%,rgba(111,168,255,.24),transparent 62%),radial-gradient(1000px 760px at 0% 100%,rgba(192,132,252,.3),transparent 62%),linear-gradient(180deg,#0D0E24,#090A1B)!important}
+/* titles take the page gradient */
+html.min .sec-title{background:linear-gradient(100deg,#fff 10%,var(--a1) 55%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+html.min .name span:last-child{background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+html.min .name span:first-child{color:#fff}
+html.min .group-h,html.min .sd-h,html.min .hb-h,html.min .ptl-h{color:#fff}
+/* nav: active link underlined in the page gradient */
+html.min .nav{background:rgba(11,12,32,.72)}
+html.min .lnk.active{box-shadow:none;background:linear-gradient(90deg,var(--a1),var(--a2)) bottom/100% 2px no-repeat}
+html.min .progress{background:linear-gradient(90deg,var(--a1),var(--a2))}
+/* buttons: gradient pills */
+html.min .btn,html.min .day .btn{background:linear-gradient(120deg,var(--a1),var(--a2));color:#0B0C20;border:0;box-shadow:0 8px 24px -10px rgba(var(--a2rgb),.8)}
+html.min .btn:hover{box-shadow:0 12px 30px -10px rgba(var(--a2rgb),.95)}
+html.min .btn.alt{background:rgba(255,255,255,.04);color:#fff;border:1px solid rgba(var(--a1rgb),.45);box-shadow:none}
+html.min .proj-tabs a[aria-current="page"],html.min .sd-tabs button[aria-selected="true"],html.min .sk-chip[aria-pressed="true"]{background:linear-gradient(120deg,var(--a1),var(--a2));color:#0B0C20;border-color:transparent}
+/* cards: glassy, lit from the corner in the page colour */
+html.min .ink>i,html.min .night .ink>i{background:linear-gradient(155deg,rgba(var(--a1rgb),.13),rgba(var(--a2rgb),.04) 45%,rgba(255,255,255,.015)),rgba(18,19,44,.82)!important;border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+html.min .card.has-case:hover .ink>i{border-color:rgba(var(--a1rgb),.5);box-shadow:0 20px 50px -24px rgba(var(--a2rgb),.6)}
+html.min .card .result::before,html.min .cf-pts li::before{background:linear-gradient(135deg,var(--a1),var(--a2))}
+html.min .when{background:rgba(var(--a1rgb),.14)}
+html.min .tags a{color:var(--a2);background:rgba(var(--a2rgb),.1)}
+html.min .links a{text-decoration-color:rgba(var(--a1rgb),.7)}
+/* achievement badges: readable gradient pills */
+html.min .rank{filter:none;width:auto;min-width:64px;height:auto;padding:9px 12px;border-radius:999px;font:700 15px/1 var(--body);letter-spacing:0;color:#0B0C20;text-shadow:none}
+html.min .rank::before{clip-path:none!important;border-radius:999px;background:linear-gradient(120deg,var(--a1),var(--a2))!important}
+/* home: developer only, on a glowing card */
+html.min .side.night{display:none}
+html.min .split,html.min .hero[data-mode] .split{grid-template-columns:minmax(0,1fr)!important;max-width:760px}
+html.min .side.day{padding-right:34px;color:#fff;opacity:1!important}
+html.min .day .ink>i{background:linear-gradient(150deg,rgba(255,138,91,.2),rgba(255,95,162,.1) 50%,rgba(18,19,44,.85))!important;border:1px solid rgba(255,255,255,.1)}
+html.min .day h2{color:#fff}
+html.min .day .lead{color:#E4E2F4}
+html.min .day .when-cap{display:none}
+html.min .code{background:rgba(8,9,24,.8);border:1px solid rgba(255,255,255,.08)}
+html.min .code .k{color:var(--a1)}html.min .code .f{color:var(--a2)}
+/* the compose form stays light so it reads like paper */
+html.min .compose .ink>i{background:#F1EFFA!important}
+/* stepping between worlds */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
 /* the look switch */
 .look-toggle{all:unset;box-sizing:border-box;cursor:pointer;margin-left:14px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
   font:17px/1 var(--display);letter-spacing:.05em;color:var(--cyan);padding:8px 12px 6px;border:2.5px solid var(--cyan);transform:skew(-8deg);transition:background .12s,color .12s}
@@ -905,6 +966,7 @@ html.min .compose .ink>i{background:#ECEAF6!important;border-color:transparent}
 .lt-ico{font:15px/1 system-ui,sans-serif}
 html.min .look-toggle{transform:none;font:600 13px/1 var(--body);letter-spacing:0;color:var(--muted);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 12px}
 html.min .look-toggle:hover{background:none;color:#fff;border-color:rgba(255,255,255,.45)}
+html.min .look-toggle{color:#fff;border-color:rgba(var(--a1rgb),.5);background:linear-gradient(120deg,rgba(var(--a1rgb),.14),rgba(var(--a2rgb),.14))}
 html.min .cursor,html.min .cursor-dot,html.min .cursor-label,html.min .trail,html.min .burst{display:none!important}
 html.look-swap *{transition:none!important}
 @media (max-width:1180px){.look-toggle{padding:8px 9px 6px;margin-left:8px}.look-toggle .lt-txt{display:none}html.min .look-toggle{padding:8px 10px}}
@@ -2099,7 +2161,7 @@ if(!reduce){name.addEventListener('animationend',()=>name.classList.remove('glit
 const bubble=$('#char-bubble'),split=$('#split');
 const LINES={day:['Shipping a fix before standup.','One more test, then deploy.','It works on my machine!'],night:['Can\'t stop on a loss!','Queue up, squad!','Clip that!','One more game?']};
 let mode='night',li=0;
-function setMode(m){if(m===mode)return;mode=m;hero.dataset.mode=m;bubble.textContent=LINES[m][li++%LINES[m].length];
+function setMode(m){if(root.classList.contains('min'))m='day';if(m===mode)return;mode=m;hero.dataset.mode=m;bubble.textContent=LINES[m][li++%LINES[m].length];
   if(!reduce){bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop')}}
 $('.side.day').addEventListener('pointerenter',()=>setMode('day'));
 $('.side.night').addEventListener('pointerenter',()=>setMode('night'));
@@ -2541,13 +2603,20 @@ setProj=function(sub){_setProj(sub);const cat=PROJ[sub][1];$('#ptl').hidden=cat=
 /* ---------- comic cursor, trail and click bursts (mouse only) ---------- */
 /* switch between the comic look and the minimal one, instantly */
 const lookT=$('#look-toggle'),root=document.documentElement;
-function lookLabel(){const m=root.classList.contains('min');lookT.innerHTML=`<span class="lt-ico" aria-hidden="true">${m?'✦':'◐'}</span><span class="lt-txt">${m?'Comic look':'Minimal look'}</span>`;
-  lookT.setAttribute('aria-label',m?'Switch to the comic design':'Switch to the minimal design');lookT.title=lookT.getAttribute('aria-label')}
-lookLabel();
-lookT.addEventListener('click',()=>{const m=!root.classList.contains('min');
-  root.classList.add('look-swap');root.classList.toggle('min',m);try{localStorage.setItem('look',m?'min':'comic')}catch(e){}
-  root.classList.toggle('has-cursor',!m&&fine&&!reduce);lookLabel();
-  requestAnimationFrame(()=>{drawSD();drawRoadmap();if(openM===cfModal)cfDraw(false);dispatchEvent(new Event('resize'));setTimeout(()=>root.classList.remove('look-swap'),400)})});
+function lookLabel(){const m=root.classList.contains('min');lookT.innerHTML=`<span class="lt-ico" aria-hidden="true">${m?'✦':'✧'}</span><span class="lt-txt">${m?'Comic look':'Cosmic look'}</span>`;
+  lookT.setAttribute('aria-label',m?'Switch to the comic look':'Switch to the cosmic look');lookT.title=lookT.getAttribute('aria-label')}
+lookLabel();if(root.classList.contains('min'))setMode('day');
+function applyLook(m){root.classList.add('look-swap');root.classList.toggle('min',m);try{localStorage.setItem('look',m?'cosmic':'comic')}catch(e){}
+  root.classList.toggle('has-cursor',!m&&fine&&!reduce);lookLabel();if(m)setMode('day');
+  drawSD();drawRoadmap();if(openM===cfModal)cfDraw(false);dispatchEvent(new Event('resize'));
+  setTimeout(()=>root.classList.remove('look-swap'),400)}
+/* switching looks opens a portal from the button: the new world grows out of it */
+lookT.addEventListener('click',e=>{const m=!root.classList.contains('min');
+  if(!document.startViewTransition||reduce){applyLook(m);return}
+  const r=lookT.getBoundingClientRect(),x=e.clientX||r.left+r.width/2,y=e.clientY||r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  const vt=document.startViewTransition(()=>applyLook(m));
+  vt.ready.then(()=>{root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:1000,easing:'cubic-bezier(.75,0,.2,1)',pseudoElement:'::view-transition-new(root)'});
+    root.animate({transform:['scale(1)','scale(.94)'],filter:['brightness(1)','brightness(.5)']},{duration:1000,easing:'cubic-bezier(.75,0,.2,1)',pseudoElement:'::view-transition-old(root)'})}).catch(()=>{})});
 if(fine&&!reduce){
   if(!root.classList.contains('min'))root.classList.add('has-cursor');
   const cur=document.createElement('div');cur.className='cursor';
