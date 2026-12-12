@@ -1,0 +1,1518 @@
+{
+ "updated": "2026-12-12T00:45:25.073Z",
+ "sources": {
+  "neetcode": "ok",
+  "leetcode": "ok"
+ },
+ "neetcode": {
+  "profile": "https://neetcode.io/user/WildGungan375",
+  "solved": 88,
+  "problems": [
+   {
+    "nc": "anagram-groups",
+    "lc": "group-anagrams",
+    "title": "Group Anagrams",
+    "pattern": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "balanced-binary-tree",
+    "lc": "balanced-binary-tree",
+    "title": "Balanced Binary Tree",
+    "pattern": "Trees",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "binary-search",
+    "lc": "binary-search",
+    "title": "Binary Search",
+    "pattern": "Binary Search",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "binary-tree-diameter",
+    "lc": "diameter-of-binary-tree",
+    "title": "Diameter of Binary Tree",
+    "pattern": "Trees",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "binary-tree-from-preorder-and-inorder-traversal",
+    "lc": "construct-binary-tree-from-preorder-and-inorder-traversal",
+    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "pattern": "Trees",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "binary-tree-maximum-path-sum",
+    "lc": "binary-tree-maximum-path-sum",
+    "title": "Binary Tree Maximum Path Sum",
+    "pattern": "Trees",
+    "difficulty": "Hard",
+    "core": true
+   },
+   {
+    "nc": "binary-tree-right-side-view",
+    "lc": "binary-tree-right-side-view",
+    "title": "Binary Tree Right Side View",
+    "pattern": "Trees",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "buy-and-sell-crypto",
+    "lc": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "pattern": "Sliding Window",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "car-fleet",
+    "lc": "car-fleet",
+    "title": "Car Fleet",
+    "pattern": "Stack",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "climbing-stairs",
+    "lc": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "pattern": "1-D Dynamic Programming",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "clone-graph",
+    "lc": "clone-graph",
+    "title": "Clone Graph",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "combination-target-sum-ii",
+    "lc": "combination-sum-ii",
+    "title": "Combination Sum II",
+    "pattern": "Backtracking",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "combination-target-sum",
+    "lc": "combination-sum",
+    "title": "Combination Sum",
+    "pattern": "Backtracking",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "combinations-of-a-phone-number",
+    "lc": "letter-combinations-of-a-phone-number",
+    "title": "Letter Combinations of a Phone Number",
+    "pattern": "Backtracking",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "count-connected-components",
+    "lc": "number-of-connected-components-in-an-undirected-graph",
+    "title": "Number of Connected Components in an Undirected Graph",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "count-good-nodes-in-binary-tree",
+    "lc": "count-good-nodes-in-binary-tree",
+    "title": "Count Good Nodes in Binary Tree",
+    "pattern": "Trees",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "count-number-of-islands",
+    "lc": "number-of-islands",
+    "title": "Number of Islands",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "course-schedule-ii",
+    "lc": "course-schedule-ii",
+    "title": "Course Schedule II",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "course-schedule",
+    "lc": "course-schedule",
+    "title": "Course Schedule",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "daily-temperatures",
+    "lc": "daily-temperatures",
+    "title": "Daily Temperatures",
+    "pattern": "Stack",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "depth-of-binary-tree",
+    "lc": "maximum-depth-of-binary-tree",
+    "title": "Maximum Depth of Binary Tree",
+    "pattern": "Trees",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "design-twitter-feed",
+    "lc": "design-twitter",
+    "title": "Design Twitter",
+    "pattern": "Heap / Priority Queue",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "design-word-search-data-structure",
+    "lc": "design-add-and-search-words-data-structure",
+    "title": "Design Add and Search Words Data Structure",
+    "pattern": "Tries",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "duplicate-integer",
+    "lc": "contains-duplicate",
+    "title": "Contains Duplicate",
+    "pattern": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "eating-bananas",
+    "lc": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "pattern": "Binary Search",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "evaluate-reverse-polish-notation",
+    "lc": "evaluate-reverse-polish-notation",
+    "title": "Evaluate Reverse Polish Notation",
+    "pattern": "Stack",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "find-median-in-a-data-stream",
+    "lc": "find-median-from-data-stream",
+    "title": "Find Median From Data Stream",
+    "pattern": "Heap / Priority Queue",
+    "difficulty": "Hard",
+    "core": true
+   },
+   {
+    "nc": "find-minimum-in-rotated-sorted-array",
+    "lc": "find-minimum-in-rotated-sorted-array",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "pattern": "Binary Search",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "find-target-in-rotated-sorted-array",
+    "lc": "search-in-rotated-sorted-array",
+    "title": "Search in Rotated Sorted Array",
+    "pattern": "Binary Search",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "generate-parentheses",
+    "lc": "generate-parentheses",
+    "title": "Generate Parentheses",
+    "pattern": "Stack",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "house-robber-ii",
+    "lc": "house-robber-ii",
+    "title": "House Robber II",
+    "pattern": "1-D Dynamic Programming",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "house-robber",
+    "lc": "house-robber",
+    "title": "House Robber",
+    "pattern": "1-D Dynamic Programming",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "implement-prefix-tree",
+    "lc": "implement-trie-prefix-tree",
+    "title": "Implement Trie Prefix Tree",
+    "pattern": "Tries",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "insert-new-interval",
+    "lc": "insert-interval",
+    "title": "Insert Interval",
+    "pattern": "Intervals",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "invert-a-binary-tree",
+    "lc": "invert-binary-tree",
+    "title": "Invert Binary Tree",
+    "pattern": "Trees",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "is-anagram",
+    "lc": "valid-anagram",
+    "title": "Valid Anagram",
+    "pattern": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "is-palindrome",
+    "lc": "valid-palindrome",
+    "title": "Valid Palindrome",
+    "pattern": "Two Pointers",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "islands-and-treasure",
+    "lc": "walls-and-gates",
+    "title": "Walls and Gates",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "jump-game-ii",
+    "lc": "jump-game-ii",
+    "title": "Jump Game II",
+    "pattern": "Greedy",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "jump-game",
+    "lc": "jump-game",
+    "title": "Jump Game",
+    "pattern": "Greedy",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "k-closest-points-to-origin",
+    "lc": "k-closest-points-to-origin",
+    "title": "K Closest Points to Origin",
+    "pattern": "Heap / Priority Queue",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "kth-largest-element-in-an-array",
+    "lc": "kth-largest-element-in-an-array",
+    "title": "Kth Largest Element in an Array",
+    "pattern": "Heap / Priority Queue",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "kth-largest-integer-in-a-stream",
+    "lc": "kth-largest-element-in-a-stream",
+    "title": "Kth Largest Element in a Stream",
+    "pattern": "Heap / Priority Queue",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "kth-smallest-integer-in-bst",
+    "lc": "kth-smallest-element-in-a-bst",
+    "title": "Kth Smallest Element in a BST",
+    "pattern": "Trees",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "last-stone-weight",
+    "lc": "last-stone-weight",
+    "title": "Last Stone Weight",
+    "pattern": "Heap / Priority Queue",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "level-order-traversal-of-binary-tree",
+    "lc": "binary-tree-level-order-traversal",
+    "title": "Binary Tree Level Order Traversal",
+    "pattern": "Trees",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "linked-list-cycle-detection",
+    "lc": "linked-list-cycle",
+    "title": "Linked List Cycle",
+    "pattern": "Linked List",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "longest-consecutive-sequence",
+    "lc": "longest-consecutive-sequence",
+    "title": "Longest Consecutive Sequence",
+    "pattern": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "longest-palindromic-substring",
+    "lc": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "pattern": "1-D Dynamic Programming",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "longest-substring-without-duplicates",
+    "lc": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "pattern": "Sliding Window",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "lowest-common-ancestor-in-binary-search-tree",
+    "lc": "lowest-common-ancestor-of-a-binary-search-tree",
+    "title": "Lowest Common Ancestor of a Binary Search Tree",
+    "pattern": "Trees",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "max-area-of-island",
+    "lc": "max-area-of-island",
+    "title": "Max Area of Island",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "max-water-container",
+    "lc": "container-with-most-water",
+    "title": "Container With Most Water",
+    "pattern": "Two Pointers",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "maximum-subarray",
+    "lc": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "pattern": "Greedy",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "meeting-schedule-ii",
+    "lc": "meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "pattern": "Intervals",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "meeting-schedule",
+    "lc": "meeting-rooms",
+    "title": "Meeting Rooms",
+    "pattern": "Intervals",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "merge-intervals",
+    "lc": "merge-intervals",
+    "title": "Merge Intervals",
+    "pattern": "Intervals",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "merge-two-sorted-linked-lists",
+    "lc": "merge-two-sorted-lists",
+    "title": "Merge Two Sorted Lists",
+    "pattern": "Linked List",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "min-cost-climbing-stairs",
+    "lc": "min-cost-climbing-stairs",
+    "title": "Min Cost Climbing Stairs",
+    "pattern": "1-D Dynamic Programming",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "minimum-stack",
+    "lc": "min-stack",
+    "title": "Min Stack",
+    "pattern": "Stack",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "n-queens",
+    "lc": "n-queens",
+    "title": "N Queens",
+    "pattern": "Backtracking",
+    "difficulty": "Hard",
+    "core": true
+   },
+   {
+    "nc": "network-delay-time",
+    "lc": "network-delay-time",
+    "title": "Network Delay Time",
+    "pattern": "Advanced Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "non-overlapping-intervals",
+    "lc": "non-overlapping-intervals",
+    "title": "Non Overlapping Intervals",
+    "pattern": "Intervals",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "pacific-atlantic-water-flow",
+    "lc": "pacific-atlantic-water-flow",
+    "title": "Pacific Atlantic Water Flow",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "palindrome-partitioning",
+    "lc": "palindrome-partitioning",
+    "title": "Palindrome Partitioning",
+    "pattern": "Backtracking",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "permutations",
+    "lc": "permutations",
+    "title": "Permutations",
+    "pattern": "Backtracking",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "products-of-array-discluding-self",
+    "lc": "product-of-array-except-self",
+    "title": "Product of Array Except Self",
+    "pattern": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "redundant-connection",
+    "lc": "redundant-connection",
+    "title": "Redundant Connection",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "reverse-a-linked-list",
+    "lc": "reverse-linked-list",
+    "title": "Reverse Linked List",
+    "pattern": "Linked List",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "rotting-fruit",
+    "lc": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "same-binary-tree",
+    "lc": "same-tree",
+    "title": "Same Tree",
+    "pattern": "Trees",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "search-2d-matrix",
+    "lc": "search-a-2d-matrix",
+    "title": "Search a 2D Matrix",
+    "pattern": "Binary Search",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "search-for-word",
+    "lc": "word-search",
+    "title": "Word Search",
+    "pattern": "Backtracking",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "serialize-and-deserialize-binary-tree",
+    "lc": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "pattern": "Trees",
+    "difficulty": "Hard",
+    "core": true
+   },
+   {
+    "nc": "string-encode-and-decode",
+    "lc": "encode-and-decode-strings",
+    "title": "Encode and Decode Strings",
+    "pattern": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "subsets-ii",
+    "lc": "subsets-ii",
+    "title": "Subsets II",
+    "pattern": "Backtracking",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "subsets",
+    "lc": "subsets",
+    "title": "Subsets",
+    "pattern": "Backtracking",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "subtree-of-a-binary-tree",
+    "lc": "subtree-of-another-tree",
+    "title": "Subtree of Another Tree",
+    "pattern": "Trees",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "surrounded-regions",
+    "lc": "surrounded-regions",
+    "title": "Surrounded Regions",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "task-scheduling",
+    "lc": "task-scheduler",
+    "title": "Task Scheduler",
+    "pattern": "Heap / Priority Queue",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "three-integer-sum",
+    "lc": "3sum",
+    "title": "3Sum",
+    "pattern": "Two Pointers",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "top-k-elements-in-list",
+    "lc": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "pattern": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "two-integer-sum-ii",
+    "lc": "two-sum-ii-input-array-is-sorted",
+    "title": "Two Sum II Input Array Is Sorted",
+    "pattern": "Two Pointers",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "two-integer-sum",
+    "lc": "two-sum",
+    "title": "Two Sum",
+    "pattern": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "valid-binary-search-tree",
+    "lc": "validate-binary-search-tree",
+    "title": "Validate Binary Search Tree",
+    "pattern": "Trees",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "valid-tree",
+    "lc": "graph-valid-tree",
+    "title": "Graph Valid Tree",
+    "pattern": "Graphs",
+    "difficulty": "Medium",
+    "core": true
+   },
+   {
+    "nc": "validate-parentheses",
+    "lc": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "pattern": "Stack",
+    "difficulty": "Easy",
+    "core": true
+   },
+   {
+    "nc": "word-ladder",
+    "lc": "word-ladder",
+    "title": "Word Ladder",
+    "pattern": "Graphs",
+    "difficulty": "Hard",
+    "core": true
+   }
+  ],
+  "unmatched": []
+ },
+ "leetcode": {
+  "profile": "https://leetcode.com/u/tanvi325/",
+  "solved": 78,
+  "ranking": 2091054,
+  "byDiff": {
+   "Easy": {
+    "solved": 26,
+    "total": 979
+   },
+   "Medium": {
+    "solved": 47,
+    "total": 2160
+   },
+   "Hard": {
+    "solved": 5,
+    "total": 999
+   }
+  },
+  "tags": [
+   {
+    "tag": "Array",
+    "count": 38
+   },
+   {
+    "tag": "Hash Table",
+    "count": 18
+   },
+   {
+    "tag": "Tree",
+    "count": 12
+   },
+   {
+    "tag": "Depth-First Search",
+    "count": 12
+   },
+   {
+    "tag": "Binary Tree",
+    "count": 11
+   },
+   {
+    "tag": "Breadth-First Search",
+    "count": 11
+   },
+   {
+    "tag": "String",
+    "count": 10
+   },
+   {
+    "tag": "Linked List",
+    "count": 9
+   },
+   {
+    "tag": "Two Pointers",
+    "count": 7
+   },
+   {
+    "tag": "Binary Search",
+    "count": 7
+   },
+   {
+    "tag": "Math",
+    "count": 7
+   },
+   {
+    "tag": "Matrix",
+    "count": 6
+   },
+   {
+    "tag": "Sorting",
+    "count": 6
+   },
+   {
+    "tag": "Stack",
+    "count": 6
+   },
+   {
+    "tag": "Recursion",
+    "count": 6
+   },
+   {
+    "tag": "Backtracking",
+    "count": 6
+   },
+   {
+    "tag": "Database",
+    "count": 5
+   },
+   {
+    "tag": "Dynamic Programming",
+    "count": 5
+   },
+   {
+    "tag": "Sliding Window",
+    "count": 4
+   },
+   {
+    "tag": "Design",
+    "count": 4
+   },
+   {
+    "tag": "Divide and Conquer",
+    "count": 4
+   },
+   {
+    "tag": "Union-Find",
+    "count": 3
+   },
+   {
+    "tag": "Simulation",
+    "count": 2
+   },
+   {
+    "tag": "Graph Theory",
+    "count": 2
+   },
+   {
+    "tag": "Trie",
+    "count": 2
+   },
+   {
+    "tag": "Monotonic Stack",
+    "count": 2
+   },
+   {
+    "tag": "Queue",
+    "count": 1
+   },
+   {
+    "tag": "Greedy",
+    "count": 1
+   },
+   {
+    "tag": "Bit Manipulation",
+    "count": 1
+   },
+   {
+    "tag": "Quickselect",
+    "count": 1
+   },
+   {
+    "tag": "Monotonic Queue",
+    "count": 1
+   },
+   {
+    "tag": "Topological Sort",
+    "count": 1
+   }
+  ],
+  "contest": null,
+  "recent": [
+   {
+    "title": "Course Schedule",
+    "slug": "course-schedule",
+    "ts": 1795161693
+   },
+   {
+    "title": "Implement Trie (Prefix Tree)",
+    "slug": "implement-trie-prefix-tree",
+    "ts": 1795140319
+   },
+   {
+    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+    "ts": 1795124776
+   },
+   {
+    "title": "Lowest Common Ancestor of a Binary Search Tree",
+    "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+    "ts": 1795123012
+   },
+   {
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "slug": "lowest-common-ancestor-of-a-binary-tree",
+    "ts": 1795122381
+   },
+   {
+    "title": "Validate Binary Search Tree",
+    "slug": "validate-binary-search-tree",
+    "ts": 1795122032
+   },
+   {
+    "title": "Binary Tree Level Order Traversal",
+    "slug": "binary-tree-level-order-traversal",
+    "ts": 1795120137
+   },
+   {
+    "title": "Diameter of Binary Tree",
+    "slug": "diameter-of-binary-tree",
+    "ts": 1795119299
+   },
+   {
+    "title": "Invert Binary Tree",
+    "slug": "invert-binary-tree",
+    "ts": 1795118829
+   },
+   {
+    "title": "Maximum Depth of N-ary Tree",
+    "slug": "maximum-depth-of-n-ary-tree",
+    "ts": 1795118664
+   },
+   {
+    "title": "Minimum Depth of Binary Tree",
+    "slug": "minimum-depth-of-binary-tree",
+    "ts": 1795118330
+   },
+   {
+    "title": "Maximum Depth of Binary Tree",
+    "slug": "maximum-depth-of-binary-tree",
+    "ts": 1795117929
+   },
+   {
+    "title": "Sliding Window Maximum",
+    "slug": "sliding-window-maximum",
+    "ts": 1795117600
+   },
+   {
+    "title": "Largest Rectangle in Histogram",
+    "slug": "largest-rectangle-in-histogram",
+    "ts": 1795116609
+   },
+   {
+    "title": "Evaluate Reverse Polish Notation",
+    "slug": "evaluate-reverse-polish-notation",
+    "ts": 1795072456
+   },
+   {
+    "title": "Next Greater Element I",
+    "slug": "next-greater-element-i",
+    "ts": 1795070210
+   },
+   {
+    "title": "Min Stack",
+    "slug": "min-stack",
+    "ts": 1795064170
+   },
+   {
+    "title": "Valid Parentheses",
+    "slug": "valid-parentheses",
+    "ts": 1795062256
+   },
+   {
+    "title": "Copy List with Random Pointer",
+    "slug": "copy-list-with-random-pointer",
+    "ts": 1795060099
+   },
+   {
+    "title": "Add Two Numbers",
+    "slug": "add-two-numbers",
+    "ts": 1795059236
+   }
+  ],
+  "known": [
+   "course-schedule",
+   "implement-trie-prefix-tree",
+   "construct-binary-tree-from-preorder-and-inorder-traversal",
+   "lowest-common-ancestor-of-a-binary-search-tree",
+   "lowest-common-ancestor-of-a-binary-tree",
+   "validate-binary-search-tree",
+   "binary-tree-level-order-traversal",
+   "diameter-of-binary-tree",
+   "invert-binary-tree",
+   "maximum-depth-of-n-ary-tree",
+   "minimum-depth-of-binary-tree",
+   "maximum-depth-of-binary-tree",
+   "sliding-window-maximum",
+   "largest-rectangle-in-histogram",
+   "evaluate-reverse-polish-notation",
+   "next-greater-element-i",
+   "min-stack",
+   "valid-parentheses",
+   "copy-list-with-random-pointer",
+   "add-two-numbers"
+  ]
+ },
+ "topics": [
+  {
+   "name": "Arrays & Hashing",
+   "core": 9,
+   "coreSolved": 8,
+   "beyond": 1,
+   "fromLeetCodeOnly": 1,
+   "byDiff": {
+    "Easy": {
+     "solved": 3,
+     "total": 3
+    },
+    "Medium": {
+     "solved": 5,
+     "total": 6
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 0
+    }
+   },
+   "problems": [
+    "Group Anagrams",
+    "Contains Duplicate",
+    "Valid Anagram",
+    "Longest Consecutive Sequence",
+    "Product of Array Except Self",
+    "Encode and Decode Strings",
+    "Top K Frequent Elements",
+    "Two Sum",
+    "Next Greater Element I"
+   ]
+  },
+  {
+   "name": "Two Pointers",
+   "core": 5,
+   "coreSolved": 4,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 1,
+     "total": 1
+    },
+    "Medium": {
+     "solved": 3,
+     "total": 3
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 1
+    }
+   },
+   "problems": [
+    "Valid Palindrome",
+    "Container With Most Water",
+    "3Sum",
+    "Two Sum II Input Array Is Sorted"
+   ]
+  },
+  {
+   "name": "Stack",
+   "core": 7,
+   "coreSolved": 7,
+   "beyond": 0,
+   "fromLeetCodeOnly": 1,
+   "byDiff": {
+    "Easy": {
+     "solved": 1,
+     "total": 1
+    },
+    "Medium": {
+     "solved": 5,
+     "total": 5
+    },
+    "Hard": {
+     "solved": 1,
+     "total": 1
+    }
+   },
+   "problems": [
+    "Car Fleet",
+    "Daily Temperatures",
+    "Evaluate Reverse Polish Notation",
+    "Generate Parentheses",
+    "Min Stack",
+    "Valid Parentheses",
+    "Largest Rectangle in Histogram"
+   ]
+  },
+  {
+   "name": "Binary Search",
+   "core": 7,
+   "coreSolved": 5,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 1,
+     "total": 1
+    },
+    "Medium": {
+     "solved": 4,
+     "total": 5
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 1
+    }
+   },
+   "problems": [
+    "Binary Search",
+    "Koko Eating Bananas",
+    "Find Minimum in Rotated Sorted Array",
+    "Search in Rotated Sorted Array",
+    "Search a 2D Matrix"
+   ]
+  },
+  {
+   "name": "Sliding Window",
+   "core": 6,
+   "coreSolved": 3,
+   "beyond": 0,
+   "fromLeetCodeOnly": 1,
+   "byDiff": {
+    "Easy": {
+     "solved": 1,
+     "total": 1
+    },
+    "Medium": {
+     "solved": 1,
+     "total": 3
+    },
+    "Hard": {
+     "solved": 1,
+     "total": 2
+    }
+   },
+   "problems": [
+    "Best Time to Buy and Sell Stock",
+    "Longest Substring Without Repeating Characters",
+    "Sliding Window Maximum"
+   ]
+  },
+  {
+   "name": "Linked List",
+   "core": 11,
+   "coreSolved": 5,
+   "beyond": 0,
+   "fromLeetCodeOnly": 2,
+   "byDiff": {
+    "Easy": {
+     "solved": 3,
+     "total": 3
+    },
+    "Medium": {
+     "solved": 2,
+     "total": 6
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 2
+    }
+   },
+   "problems": [
+    "Linked List Cycle",
+    "Merge Two Sorted Lists",
+    "Reverse Linked List",
+    "Copy List With Random Pointer",
+    "Add Two Numbers"
+   ]
+  },
+  {
+   "name": "Trees",
+   "core": 15,
+   "coreSolved": 15,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 6,
+     "total": 6
+    },
+    "Medium": {
+     "solved": 7,
+     "total": 7
+    },
+    "Hard": {
+     "solved": 2,
+     "total": 2
+    }
+   },
+   "problems": [
+    "Balanced Binary Tree",
+    "Diameter of Binary Tree",
+    "Construct Binary Tree from Preorder and Inorder Traversal",
+    "Binary Tree Maximum Path Sum",
+    "Binary Tree Right Side View",
+    "Count Good Nodes in Binary Tree",
+    "Maximum Depth of Binary Tree",
+    "Invert Binary Tree",
+    "Kth Smallest Element in a BST",
+    "Binary Tree Level Order Traversal",
+    "Lowest Common Ancestor of a Binary Search Tree",
+    "Same Tree",
+    "Serialize and Deserialize Binary Tree",
+    "Subtree of Another Tree",
+    "Validate Binary Search Tree"
+   ]
+  },
+  {
+   "name": "Tries",
+   "core": 3,
+   "coreSolved": 2,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 0,
+     "total": 0
+    },
+    "Medium": {
+     "solved": 2,
+     "total": 2
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 1
+    }
+   },
+   "problems": [
+    "Design Add and Search Words Data Structure",
+    "Implement Trie Prefix Tree"
+   ]
+  },
+  {
+   "name": "Heap / Priority Queue",
+   "core": 7,
+   "coreSolved": 7,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 2,
+     "total": 2
+    },
+    "Medium": {
+     "solved": 4,
+     "total": 4
+    },
+    "Hard": {
+     "solved": 1,
+     "total": 1
+    }
+   },
+   "problems": [
+    "Design Twitter",
+    "Find Median From Data Stream",
+    "K Closest Points to Origin",
+    "Kth Largest Element in an Array",
+    "Kth Largest Element in a Stream",
+    "Last Stone Weight",
+    "Task Scheduler"
+   ]
+  },
+  {
+   "name": "Backtracking",
+   "core": 9,
+   "coreSolved": 9,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 0,
+     "total": 0
+    },
+    "Medium": {
+     "solved": 8,
+     "total": 8
+    },
+    "Hard": {
+     "solved": 1,
+     "total": 1
+    }
+   },
+   "problems": [
+    "Combination Sum II",
+    "Combination Sum",
+    "Letter Combinations of a Phone Number",
+    "N Queens",
+    "Palindrome Partitioning",
+    "Permutations",
+    "Word Search",
+    "Subsets II",
+    "Subsets"
+   ]
+  },
+  {
+   "name": "Graphs",
+   "core": 13,
+   "coreSolved": 13,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 0,
+     "total": 0
+    },
+    "Medium": {
+     "solved": 12,
+     "total": 12
+    },
+    "Hard": {
+     "solved": 1,
+     "total": 1
+    }
+   },
+   "problems": [
+    "Clone Graph",
+    "Number of Connected Components in an Undirected Graph",
+    "Number of Islands",
+    "Course Schedule II",
+    "Course Schedule",
+    "Walls and Gates",
+    "Max Area of Island",
+    "Pacific Atlantic Water Flow",
+    "Redundant Connection",
+    "Rotting Oranges",
+    "Surrounded Regions",
+    "Graph Valid Tree",
+    "Word Ladder"
+   ]
+  },
+  {
+   "name": "Advanced Graphs",
+   "core": 6,
+   "coreSolved": 1,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 0,
+     "total": 0
+    },
+    "Medium": {
+     "solved": 1,
+     "total": 3
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 3
+    }
+   },
+   "problems": [
+    "Network Delay Time"
+   ]
+  },
+  {
+   "name": "1-D Dynamic Programming",
+   "core": 12,
+   "coreSolved": 5,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 2,
+     "total": 2
+    },
+    "Medium": {
+     "solved": 3,
+     "total": 10
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 0
+    }
+   },
+   "problems": [
+    "Climbing Stairs",
+    "House Robber II",
+    "House Robber",
+    "Longest Palindromic Substring",
+    "Min Cost Climbing Stairs"
+   ]
+  },
+  {
+   "name": "2-D Dynamic Programming",
+   "core": 11,
+   "coreSolved": 0,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 0,
+     "total": 0
+    },
+    "Medium": {
+     "solved": 0,
+     "total": 7
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 4
+    }
+   },
+   "problems": []
+  },
+  {
+   "name": "Greedy",
+   "core": 8,
+   "coreSolved": 3,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 0,
+     "total": 0
+    },
+    "Medium": {
+     "solved": 3,
+     "total": 8
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 0
+    }
+   },
+   "problems": [
+    "Jump Game II",
+    "Jump Game",
+    "Maximum Subarray"
+   ]
+  },
+  {
+   "name": "Intervals",
+   "core": 6,
+   "coreSolved": 5,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 1,
+     "total": 1
+    },
+    "Medium": {
+     "solved": 4,
+     "total": 4
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 1
+    }
+   },
+   "problems": [
+    "Insert Interval",
+    "Meeting Rooms II",
+    "Meeting Rooms",
+    "Merge Intervals",
+    "Non Overlapping Intervals"
+   ]
+  },
+  {
+   "name": "Math & Geometry",
+   "core": 8,
+   "coreSolved": 0,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 0,
+     "total": 2
+    },
+    "Medium": {
+     "solved": 0,
+     "total": 6
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 0
+    }
+   },
+   "problems": []
+  },
+  {
+   "name": "Bit Manipulation",
+   "core": 7,
+   "coreSolved": 0,
+   "beyond": 0,
+   "fromLeetCodeOnly": 0,
+   "byDiff": {
+    "Easy": {
+     "solved": 0,
+     "total": 5
+    },
+    "Medium": {
+     "solved": 0,
+     "total": 2
+    },
+    "Hard": {
+     "solved": 0,
+     "total": 0
+    }
+   },
+   "problems": []
+  }
+ ],
+ "core": {
+  "name": "NeetCode 150",
+  "solved": 92,
+  "total": 150,
+  "byDiff": {
+   "Easy": {
+    "solved": 21,
+    "total": 28
+   },
+   "Medium": {
+    "solved": 64,
+    "total": 101
+   },
+   "Hard": {
+    "solved": 7,
+    "total": 21
+   }
+  }
+ },
+ "uniqueTracked": 93
+}
