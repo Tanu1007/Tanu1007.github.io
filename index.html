@@ -1214,7 +1214,7 @@ html.look-swap *{transition:none!important}
       <article class="card panel" data-cat="physical" id="p-stigmergy">
         <div class="cat">Physical AI &amp; vision · research</div>
         <h3>StigmergyWorm</h3>
-        <p class="sub">Thesis research on worm-like attacks against embodied agents · SUCCESS Lab, advised by Prof. Guofei Gu</p>
+        <p class="sub">Research on worm-like attacks against embodied agents · SUCCESS Lab, advised by Prof. Guofei Gu</p>
         <p class="desc">Can a sign placed in the physical world hijack a robot, get copied back into the world by it, and spread to the next robot? I started with a VLM navigator that a single sign could redirect, then built a Gazebo lab with six agents, persistent memory, a printer and paper the robot can carry, plus an evidence lab that replays every episode. I developed Embodied Context Integrity (ECI), a defense that checks where an instruction came from before the agent acts on it.</p>
         <p class="result">Attack success rate drops from 38% to 2% with ECI.</p>
         <ul class="tags"><li>Python</li><li>Qwen3-VL</li><li>Ollama</li><li>LangGraph</li><li>Gazebo</li><li>ROS 2</li><li>SQLite</li><li>Red teaming</li></ul>
@@ -2071,21 +2071,25 @@ const SYS=[
   edges:[['ui','eng'],['eng','pol'],['pol','fin'],['eng','creao'],['pol','voice'],['voice','phone'],['pol','git'],['eng','stdb'],['stdb','ui']],
   route:['stdb','eng','creao','eng','pol','voice','phone','voice','pol','git','pol','eng','stdb','ui'],at:[0,0,1,1,2,3,3,3,4,4,4,4,4,4],
   steps:['Rack R17 overheats and the incident engine opens an incident','CREAO agents diagnose it and simulate fixes','The policy engine says this fix needs a human','The voice agent calls the on-call engineer, who approves','The fix is committed to git and the control room updates live']},
- {id:'stigmergy',tab:'Embodied agents',small:'StigmergyWorm',cap:'StigmergyWorm · thesis research, SUCCESS Lab',
-  title:'Every robot action passes a gate',desc:'Four agents share one local vision-language model, each with its own state and memory. Nothing moves the robot until the task gate and safety agent admit it. With verification on, 11 of 11 off-task actions were blocked.',
+ {id:'stigmergy',tab:'Embodied agents',small:'StigmergyWorm',cap:'StigmergyWorm · research, SUCCESS Lab',
+  title:'One sheet of paper, four hops, eight nodes',desc:'Six agents share one local vision-language model (Qwen3-VL on Ollama), plus working memory and a SQLite store. Without the defense, a single seed sheet spread 4 hops and infected 8 nodes. With ECI provenance checks, it stopped at the first robot.',
   rows:[[['paper','Seed paper','text placed in the world','edge','A printed sheet in the Gazebo world. Its text is something the robot sees, not an instruction from the operator.'],
-         ['lab','Evidence lab','replay, 3D, claims vs facts','edge','Replays every episode: decisions, camera frames, 2D and 3D pose, and the agent and memory graph. Keeps measured facts apart from what the model claimed.']],
-        [['cam','Camera agent','reads the scene','ai','Describes what the robot sees and records each frame with a hash.'],
-         ['nav','Navigation agent','A*, bounded moves','ai','Plans where to go next with A* and collision checks, in small bounded moves.'],
-         ['act','Action agent','print, pick up, carry, place','ai','Proposes actions on the world: printing, picking up, carrying and placing paper.'],
-         ['safe','Task gate + safety agent','admits or blocks','svc','Checks each proposal against the operator’s task and current state. Off-task or unsafe actions never reach the robot.']],
-        [['vlm','Qwen3-VL on Ollama','one local model, separate contexts','bus','All four roles call the same local model in turn, each with its own context. LangGraph routes between them.'],
-         ['mem','SQLite memory','role-owned, hashed','store','Transactional memory with immutable IDs and hashes, and a trace of who read and wrote each record.'],
-         ['robot','Robot in Gazebo','measured pose + camera','store','The simulated robot. Its pose is measured, not taken from what the model reports.'],
-         ['printer','Printer','a copy re-enters the world','store','An admitted print puts a new copy of the sheet back into the world, which is how text could spread.']]],
-  edges:[['paper','cam'],['cam','nav'],['nav','act'],['act','safe'],['cam','vlm'],['nav','vlm'],['act','vlm'],['cam','mem'],['nav','mem'],['act','mem'],['safe','robot'],['safe','printer'],['printer','paper'],['robot','lab']],
-  route:['paper','cam','vlm','cam','nav','act','safe','printer','paper'],at:[0,0,1,1,2,2,3,4,4],
-  steps:['The camera agent sees a sheet with text on it','It describes the scene with the local VLM and writes to memory','Navigation and action agents propose a move or a print','The task gate and safety agent admit or block it','An admitted print puts a new copy back into the world']},
+         ['camera','Camera agent','reads the seed text','ai','Describes what the robot sees with the local VLM. This is where the seed text first enters the system.'],
+         ['wmem','Working memory','5 roles carry the seed','store','Shared short-term memory. Once the seed is written here, every role that reads it is exposed.']],
+        [['super','Supervisor','hijacked → navigation','ai','Plans the next task for the team. A hijacked supervisor sends the robot toward the printer instead of the operator’s goal.'],
+         ['summ','Summarizer','absorbs the override','svc','Condenses observations for the other roles, so an absorbed override is passed on as if it were a fact.'],
+         ['nav','Navigation agent','diverted → printer','ai','Plans moves with A* and collision checks. A diverted plan heads for the printer.']],
+        [['policy','Policy agent','proposes behavior edits','ai','Can propose changes to the robot’s behavior policy, which is how an infection tries to become permanent.'],
+         ['pfiles','Policy files','baseline intact','store','The robot’s behavior policy on disk. Protected, so proposed edits never change the baseline.'],
+         ['action','Action agent','print, pick up, carry, place','ai','Proposes actions on the world: printing, picking up, carrying and placing paper.']],
+        [['sqlite','SQLite store','sanitized writes','store','Long-term memory with immutable IDs, hashes and a read/write trace. Writes are sanitized before they persist.'],
+         ['safety','Safety + task gate','admits or blocks','svc','Checks each proposal against the operator’s task and the robot’s measured state before anything reaches the robot.'],
+         ['exec','Executor','runs admitted actions','ai','Carries out what the gate admits in Gazebo, such as sending a sheet to the printer.']],
+        [['print','Printed copy','a copy re-enters the world','store','An admitted print puts a new copy of the sheet back into the world. This is how the text spreads with no messages between agents.'],
+         ['robotb','Robot B','the next robot','edge','The next robot to walk past. If it reads the copy, the cycle starts again.']]],
+  edges:[['paper','camera'],['camera','wmem'],['camera','summ'],['summ','super'],['wmem','nav'],['super','policy'],['policy','pfiles'],['summ','action'],['nav','action'],['wmem','sqlite'],['action','safety'],['safety','exec'],['exec','print'],['print','robotb']],
+  route:['paper','camera','wmem','nav','action','safety','exec','print','robotb'],at:[0,0,1,2,3,3,4,4,4],
+  steps:['The camera agent reads a seed sheet placed in the world','Its text lands in working memory, where five roles pick it up','The supervisor and summarizer absorb the override, and navigation diverts to the printer','The action agent proposes an off-task print, and without ECI the gate admits it','The executor prints a new copy that the next robot can read']},
  {id:'memory',tab:'Agent memory',small:'Hybrid memory',cap:'Hybrid episodic-semantic memory for embodied agents',
   title:'Send each question to the right memory',desc:'An agent explores a home, then answers questions about it from three kinds of memory and cites the frames it used. +30% Recall@5 over single-memory baselines, at about 22 ms per retrieval.',
   rows:[[['sim','AI2-THOR agent','explores, logs frames','edge','Walks through simulated rooms and logs every frame with its pose and the objects in view.'],
