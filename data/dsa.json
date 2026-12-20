@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:28:13.513Z",
+ "updated": "2026-12-20T05:16:35.209Z",
  "sources": {
   "neetcode": "ok",
   "leetcode": "ok"
@@ -722,15 +722,15 @@
   "byDiff": {
    "Easy": {
     "solved": 26,
-    "total": 981
+    "total": 982
    },
    "Medium": {
     "solved": 47,
-    "total": 2164
+    "total": 2166
    },
    "Hard": {
     "solved": 5,
-    "total": 1002
+    "total": 1003
    }
   },
   "tags": [
