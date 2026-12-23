@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:18:55.902Z",
+ "updated": "2026-12-23T14:03:14.450Z",
  "sources": {
   "neetcode": "ok",
   "leetcode": "ok"
@@ -718,7 +718,7 @@
  "leetcode": {
   "profile": "https://leetcode.com/u/tanvi325/",
   "solved": 78,
-  "ranking": 2100716,
+  "ranking": 2101643,
   "byDiff": {
    "Easy": {
     "solved": 26,
